@@ -1,9 +1,11 @@
-"""Persistent MongoDB Queue Engine with 3 Configurable Prioritization Policies.
+"""Persistent MongoDB Queue Engine with 5 Configurable Prioritization Policies.
 
 Supports:
 - Policy A: FCFS (First Come, First Served) with emergency bypass
 - Policy B: Conventional Priority Queue (Level 1 to 5 with FIFO tie-breaking)
 - Policy C: Proposed Dynamic Hybrid Queue (Priority + Waiting-Time Aging Safeguards + Clinician Overrides)
+- Policy D: SJF (Shortest Job First) - Estimated consultation duration based on acuity
+- Policy E: Round Robin - Fair time-slice rotation across priority tiers
 """
 import uuid
 from datetime import datetime, timezone
@@ -16,6 +18,7 @@ from app.database.mongodb import (
     get_encounters_col,
     get_patients_col,
     get_mongodb,
+    persist_local_store,
 )
 from app.schemas.queue import (
     QueueItemCreate,
@@ -101,6 +104,28 @@ def compute_rank_score(doc: Dict[str, Any], policy: str, cfg: Dict[str, Any]) ->
         tier_score = (6 - priority) * 1000.0
         return tier_score + (waiting_mins * 0.1)
 
+    elif policy == "SJF":
+        # Shortest Job First: Lower acuity (higher number) = shorter estimated consultation
+        # Patients expected to take less time are served first, with emergency bypass
+        estimated_duration = {1: 60, 2: 45, 3: 30, 4: 15, 5: 10}
+        est_mins = estimated_duration.get(priority, 30)
+        # Invert: shorter job = higher score. Add small waiting-time factor to prevent starvation
+        sjf_score = (70.0 - est_mins) * 10.0
+        starvation_boost = min(waiting_mins * 0.8, 200.0)  # Cap starvation boost
+        return sjf_score + starvation_boost
+
+    elif policy == "ROUND_ROBIN":
+        # Round Robin: Fair rotation across priority tiers
+        # Each tier gets a time quantum; patients cycle through tiers
+        # Implemented as: base score from priority band + cyclic position boost
+        tier_base = {1: 500, 2: 400, 3: 300, 4: 200, 5: 100}
+        base = tier_base.get(priority, 300)
+        # Rotate: patients waiting longer in their tier get boosted cyclically
+        quantum_minutes = 10  # Each tier gets 10-minute attention window
+        cycles_waited = waiting_mins / max(quantum_minutes, 1)
+        rotation_boost = (cycles_waited % 5) * 50.0 + waiting_mins * 0.3
+        return float(base) + rotation_boost
+
     else:  # DYNAMIC_HYBRID (Policy C)
         # 1. Base Priority Term (Level 1=100 pts, Level 5=20 pts)
         priority_term = (6 - priority) * 20.0 * cfg.get("priority_weight", 1.0)
@@ -130,11 +155,19 @@ def enqueue_encounter(payload: QueueItemCreate) -> QueueItemResponse:
 
     today = get_today_prefix()
 
-    # Prevent duplicate active queue entries for the same patient today
+    # Prevent duplicate active queue entries for the same patient today OR same encounter
     active = col.find_one({
-        "patient_code": payload.patient_code,
-        "entry_id": {"$regex": f"^Q-{today}"},
-        "queue_status": {"$in": ["WAITING", "CALLED", "IN_CONSULTATION"]},
+        "$or": [
+            {
+                "patient_code": payload.patient_code,
+                "entry_id": {"$regex": f"^Q-{today}"},
+                "queue_status": {"$in": ["WAITING", "CALLED", "IN_CONSULTATION"]},
+            },
+            {
+                "encounter_id": payload.encounter_id,
+                "queue_status": {"$in": ["WAITING", "CALLED", "IN_CONSULTATION"]},
+            },
+        ]
     })
     if active:
         cfg = get_queue_config()
@@ -196,6 +229,7 @@ def enqueue_encounter(payload: QueueItemCreate) -> QueueItemResponse:
         "timestamp": now_iso,
         "details": f"Token {token_num} issued for {patient['full_name']} (Priority {initial_priority})",
     })
+    persist_local_store()
 
     cfg = get_queue_config()
     return QueueItemResponse(
@@ -378,8 +412,20 @@ def transition_queue_status(entry_id: str, new_status: str, actor_id: str) -> Qu
         update_fields["consultation_started_at"] = now_iso
     elif new_status == "COMPLETED":
         update_fields["completed_at"] = now_iso
+    elif new_status == "CANCELLED":
+        update_fields["cancelled_at"] = now_iso
 
     col.update_one({"entry_id": entry_id}, {"$set": update_fields})
+
+    # Synchronize encounter lifecycle status
+    enc_id = target.get("encounter_id")
+    if enc_id:
+        enc_update = {"status": new_status, "updated_at": now_iso}
+        if new_status == "COMPLETED":
+            enc_update["completed_at"] = now_iso
+        elif new_status == "CANCELLED":
+            enc_update["cancelled_at"] = now_iso
+        get_encounters_col().update_one({"encounter_id": enc_id}, {"$set": enc_update})
 
     get_audit_events_col().insert_one({
         "audit_id": f"AUD-{uuid.uuid4().hex[:10]}",
@@ -390,6 +436,7 @@ def transition_queue_status(entry_id: str, new_status: str, actor_id: str) -> Qu
         "timestamp": now_iso,
         "details": f"Transitioned entry {entry_id} to {new_status}",
     })
+    persist_local_store()
 
     updated = col.find_one({"entry_id": entry_id})
     cfg = get_queue_config()
@@ -466,6 +513,7 @@ def apply_doctor_override(
         "timestamp": now_iso,
         "details": f"Priority adjusted from Level {old_priority} to Level {payload.new_priority}. Reason: {payload.override_reason}",
     })
+    persist_local_store()
 
     updated = col.find_one({"entry_id": entry_id})
     cfg = get_queue_config()

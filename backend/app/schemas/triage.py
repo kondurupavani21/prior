@@ -27,8 +27,10 @@ class TriageInput(BaseModel):
 class TriageResult(BaseModel):
     """Comprehensive triage assessment output."""
     priority_score: int = Field(ge=0, le=100, description="Calculated urgency score between 0 and 100")
-    severity: str = Field(description="Severity categorization: HIGH, MEDIUM, or LOW")
+    severity: str = Field(description="Legacy 3-tier severity categorization: HIGH, MEDIUM, or LOW")
+    triage_category: str = Field(default="LOW", description="4-tier clinical triage category: CRITICAL, HIGH, MEDIUM, or LOW")
     is_emergency: bool = Field(description="True if patient requires urgent/immediate medical attention")
     recommended_wait_mins: int = Field(description="Target maximum waiting window in minutes")
     factors: List[PriorityFactor] = Field(default_factory=list, description="Breakdown of clinical risk factors")
+    missing_vitals: List[str] = Field(default_factory=list, description="List of vital signs missing at triage")
     summary: str = Field(description="Human-readable triage recommendation summary")

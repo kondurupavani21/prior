@@ -174,3 +174,146 @@ def get_latest_announcement() -> Optional[AnnouncementItem]:
     if not last_event:
         return None
     return build_announcement_item(last_event)
+
+
+class PublicAnnouncementItem(BaseModel):
+    """Privacy-safe public waiting room announcement item (no full patient name or clinical data)."""
+    event_id: str
+    token_number: int
+    token_display: str
+    patient_initials: str
+    room_number: str
+    department: str
+    timestamp: str
+    speech_text_en: str
+    speech_text_te: str
+
+
+class PublicWaitingTokenItem(BaseModel):
+    """Privacy-safe waiting token entry for public waiting room display."""
+    token_number: int
+    token_display: str
+    patient_initials: str
+    queue_position: int
+    queue_status: str = "WAITING"
+    department: str
+    estimated_wait_minutes: int
+
+
+class PublicSeverityCounts(BaseModel):
+    """Aggregate queue counts by triage severity (no patient PII)."""
+    LOW: int = 0
+    MEDIUM: int = 0
+    HIGH: int = 0
+    CRITICAL: int = 0
+
+
+class PublicAnnouncementsBoardResponse(BaseModel):
+    """Privacy-safe real-time feed for public waiting room screens."""
+    current_announcement: Optional[PublicAnnouncementItem] = None
+    currently_serving_token: Optional[str] = None
+    active_called_tokens: List[PublicAnnouncementItem] = Field(default_factory=list)
+    waiting_tokens: List[PublicWaitingTokenItem] = Field(default_factory=list)
+    recent_call_history: List[PublicAnnouncementItem] = Field(default_factory=list)
+    severity_counts: PublicSeverityCounts = Field(default_factory=PublicSeverityCounts)
+    has_emergency_active: bool = False
+    total_waiting: int = 0
+    average_wait_minutes: int = 0
+    privacy_mode: str = "MASKED_INITIALS"
+    server_time: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+
+def _to_public_item(item: AnnouncementItem) -> PublicAnnouncementItem:
+    """Strip full patient name, patient_code, and doctor_name for public waiting room privacy."""
+    room_te = item.room_number.replace("OPD Room", "ఓపీడీ రూమ్").replace("Consultation Room", "కన్సల్టేషన్ రూమ్").replace("Room", "రూమ్")
+    return PublicAnnouncementItem(
+        event_id=item.event_id,
+        token_number=item.token_number,
+        token_display=item.token_display,
+        patient_initials=item.patient_initials,
+        room_number=item.room_number,
+        department=item.department,
+        timestamp=item.timestamp,
+        speech_text_en=f"{item.token_display}, please proceed to {item.room_number}.",
+        speech_text_te=f"టోకెన్ {item.token_number}, దయచేసి {room_te} కి వెళ్లండి.",
+    )
+
+
+@router.get(
+    "/public-board",
+    response_model=PublicAnnouncementsBoardResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Get Privacy-Safe Public Waiting Room Display Feed",
+)
+def get_public_waiting_room_board() -> PublicAnnouncementsBoardResponse:
+    """Privacy-safe waiting room display feed that never exposes full patient names or clinical details."""
+    from app.services.queue_engine import get_active_queue_list
+
+    full_board = get_waiting_room_board()
+    active_queue = get_active_queue_list()
+    waiting_only = [q for q in active_queue if q.queue_status == "WAITING"]
+    serving_entries = [q for q in active_queue if q.queue_status in ("IN_CONSULTATION", "CALLED")]
+
+    currently_serving_token = None
+    if serving_entries:
+        top_srv = serving_entries[0]
+        pcode_s = top_srv.patient_code or ""
+        currently_serving_token = (
+            f"Token {pcode_s}"
+            if (pcode_s.startswith("P") or pcode_s.startswith("PAT"))
+            else f"Token T-{top_srv.token_number:03d}"
+        )
+    elif full_board.current_announcement:
+        currently_serving_token = full_board.current_announcement.token_display
+
+    # Aggregate 4-tier severity counts across active queue (LOW, MEDIUM, HIGH, CRITICAL)
+    low_c = medium_c = high_c = critical_c = 0
+    has_emergency = False
+    for q in active_queue:
+        prio = int(getattr(q, "clinician_approved_priority", 3) or 3)
+        is_emg = bool(getattr(q, "is_emergency", False))
+        if is_emg or prio == 1:
+            critical_c += 1
+            if is_emg:
+                has_emergency = True
+        elif prio == 2:
+            high_c += 1
+        elif prio == 3:
+            medium_c += 1
+        else:
+            low_c += 1
+
+    waiting_tokens: List[PublicWaitingTokenItem] = []
+    for idx, q in enumerate(waiting_only, start=1):
+        pcode = q.patient_code or ""
+        tok_disp = f"Token {pcode}" if (pcode.startswith("P") or pcode.startswith("PAT")) else f"Token T-{q.token_number:03d}"
+        waiting_tokens.append(PublicWaitingTokenItem(
+            token_number=q.token_number,
+            token_display=tok_disp,
+            patient_initials=get_initials(q.patient_name),
+            queue_position=idx,
+            queue_status=q.queue_status,
+            department=q.department or "General Medicine",
+            estimated_wait_minutes=max(0, (idx - 1) * 8),
+        ))
+
+    avg_wait = int(sum(w.estimated_wait_minutes for w in waiting_tokens) / max(1, len(waiting_tokens))) if waiting_tokens else 0
+
+    return PublicAnnouncementsBoardResponse(
+        current_announcement=_to_public_item(full_board.current_announcement) if full_board.current_announcement else None,
+        currently_serving_token=currently_serving_token,
+        active_called_tokens=[_to_public_item(a) for a in full_board.active_called_tokens],
+        waiting_tokens=waiting_tokens,
+        recent_call_history=[_to_public_item(a) for a in full_board.recent_call_history],
+        severity_counts=PublicSeverityCounts(
+            LOW=low_c,
+            MEDIUM=medium_c,
+            HIGH=high_c,
+            CRITICAL=critical_c,
+        ),
+        has_emergency_active=has_emergency,
+        total_waiting=len(waiting_tokens),
+        average_wait_minutes=avg_wait,
+        privacy_mode="MASKED_INITIALS",
+        server_time=full_board.server_time,
+    )

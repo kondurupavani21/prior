@@ -44,12 +44,12 @@ def get_caller_staff(token: Optional[str] = Depends(oauth2_scheme)) -> str:
     "",
     response_model=List[QueueItemResponse],
     summary="Get active queue list with dynamic policy scheduling",
-    description="Returns current waiting & in-consultation patients, ordered dynamically by active policy (FCFS, CONVENTIONAL_PRIORITY, or DYNAMIC_HYBRID).",
+    description="Returns current waiting & in-consultation patients, ordered dynamically by active policy (FCFS, CONVENTIONAL_PRIORITY, DYNAMIC_HYBRID, SJF, or ROUND_ROBIN).",
 )
 def list_queue(
     policy: Optional[str] = Query(
         default=None,
-        pattern="^(FCFS|CONVENTIONAL_PRIORITY|DYNAMIC_HYBRID)$",
+        pattern="^(FCFS|CONVENTIONAL_PRIORITY|DYNAMIC_HYBRID|SJF|ROUND_ROBIN)$",
         description="Optional policy override for simulation or doctor review",
     ),
 ) -> List[QueueItemResponse]:
@@ -155,6 +155,22 @@ def complete_consultation(
     """Mark patient consultation as COMPLETED."""
     try:
         return transition_queue_status(entry_id, "COMPLETED", caller_name)
+    except ValueError as val_err:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(val_err))
+
+
+@router.post(
+    "/{entry_id}/cancel",
+    response_model=QueueItemResponse,
+    summary="Cancel queue entry",
+)
+def cancel_queue_entry(
+    entry_id: str,
+    caller_name: str = Depends(get_caller_staff),
+) -> QueueItemResponse:
+    """Mark queue entry as CANCELLED and remove from active waiting queue."""
+    try:
+        return transition_queue_status(entry_id, "CANCELLED", caller_name)
     except ValueError as val_err:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(val_err))
 

@@ -35,6 +35,9 @@ class PatientCreate(PatientBase):
     patient_code: Optional[str] = Field(default=None, description="Optional custom code or auto-generated")
     initial_symptoms: Optional[List[str]] = Field(default_factory=list)
     initial_vitals: Optional[Dict[str, Any]] = Field(default=None)
+    existing_diseases: Optional[List[str]] = Field(default_factory=list)
+    allergies: Optional[List[str]] = Field(default_factory=list)
+    medical_history: Optional[str] = Field(default=None)
 
 
 class PatientUpdate(BaseModel):

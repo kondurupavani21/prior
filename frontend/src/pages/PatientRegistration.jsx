@@ -332,11 +332,11 @@ export default function PatientRegistration() {
       chiefComplaint: effectiveChiefComplaint,
       symptomDuration: symptomDuration.trim() || '1 day',
       symptoms: selectedSymptoms.length > 0 ? selectedSymptoms : [effectiveChiefComplaint],
-      temperature: temperature ? Number(temperature) : 98.6,
-      heartRate: heartRate ? Number(heartRate) : 75,
-      bloodPressure: bp,
-      spo2: spo2 ? Number(spo2) : 98,
-      sugarLevel: sugarLevel ? Number(sugarLevel) : 100,
+      temperature: temperature ? Number(temperature) : null,
+      heartRate: heartRate ? Number(heartRate) : null,
+      bloodPressure: systolicBP && diastolicBP ? `${systolicBP}/${diastolicBP}` : (systolicBP ? `${systolicBP}/80` : null),
+      spo2: spo2 ? Number(spo2) : null,
+      sugarLevel: sugarLevel ? Number(sugarLevel) : null,
       previousDiseases: selectedDiseases,
       customHistory: customHistory.trim(),
       hasConsultedBefore,
@@ -347,14 +347,15 @@ export default function PatientRegistration() {
     // Calculate priority
     const triageResult = calculatePriority(patientData);
 
-    // Register locally & queue immediately
-    registerPatientRecord(patientData, triageResult);
+    // Register & persist to MongoDB backend before confirming success
+    const savedPatient = await registerPatientRecord(patientData, triageResult);
+    const finalId = savedPatient?.patientId || assignedId;
 
-    // Record previous consultations in backend asynchronously
+    // Record previous consultations in backend
     if (cleanPrevConsultations.length > 0) {
       for (const pcon of cleanPrevConsultations) {
-        api.recordPreviousConsultation(assignedId, {
-          patient_code: assignedId,
+        api.recordPreviousConsultation(finalId, {
+          patient_code: finalId,
           ...pcon,
         }).catch((err) => console.info('Note on recording previous consultation:', err.message));
       }
@@ -362,13 +363,15 @@ export default function PatientRegistration() {
 
     setIsSubmitting(false);
 
-    if (existingPatientMatch) {
-      addToast(`Existing patient ${patientName} (${assignedId}) registered with Priority Score ${triageResult.priorityScore}!`, 'info');
+    if (savedPatient?.backendSynced === false) {
+      addToast(`Saved locally as ${finalId} (backend offline — will sync when online).`, 'warning');
+    } else if (existingPatientMatch) {
+      addToast(`Existing patient ${patientName} (${finalId}) registered with Priority Score ${triageResult.priorityScore}!`, 'info');
     } else {
-      addToast(`New patient ${patientName} registered as ${assignedId} with Priority Score ${triageResult.priorityScore}!`, 'success');
+      addToast(`New patient ${patientName} registered & saved to database as ${finalId}!`, 'success');
     }
 
-    navigate(`/priority/${assignedId}`);
+    navigate(`/priority/${finalId}`);
   };
 
   return (

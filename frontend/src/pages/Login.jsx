@@ -8,8 +8,6 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
-  Stethoscope,
-  ShieldCheck,
   ArrowRight,
 } from 'lucide-react';
 
@@ -23,7 +21,6 @@ export default function Login() {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // If already logged in, redirect to dashboard
   React.useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard', { replace: true });
@@ -57,12 +54,10 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Decorative Radial Glows */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-md w-full relative z-10">
-        {/* Brand Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-linear-to-tr from-blue-600 to-indigo-500 text-white shadow-xl shadow-blue-500/30 mb-4 animate-pulse-subtle">
             <HeartPulse className="w-8 h-8" />
@@ -76,11 +71,10 @@ export default function Login() {
             </span>
           </div>
           <p className="text-sm text-slate-400">
-            Smart Patient Prioritization & Outpatient Triage System
+            Smart Patient Prioritization &amp; Outpatient Triage System
           </p>
         </div>
 
-        {/* Login Card */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100">
           <div className="mb-6">
             <h2 className="text-xl font-bold text-slate-900">Welcome Back</h2>
@@ -97,7 +91,6 @@ export default function Login() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email Field */}
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Email Address
@@ -116,7 +109,6 @@ export default function Login() {
               </div>
             </div>
 
-            {/* Password Field */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-xs font-semibold text-slate-700">
@@ -155,7 +147,6 @@ export default function Login() {
               </div>
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={isSubmitting}
@@ -166,17 +157,15 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Create Account Link */}
           <div className="text-center mt-5 pt-4 border-t border-slate-100">
             <p className="text-xs text-slate-500">
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
               <Link to="/signup" className="font-bold text-blue-600 hover:text-blue-700">
                 Create Account
               </Link>
             </p>
           </div>
 
-          {/* Quick Demo Access Bar for fast testing */}
           <div className="mt-5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
             <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 text-center">
               Quick One-Click Demo Logins
@@ -205,11 +194,26 @@ export default function Login() {
               </button>
             </div>
           </div>
+
+          {/* Public Patient & Waiting Room Quick Access (No Login Required) */}
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <Link
+              to="/waiting-room"
+              className="py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-center transition"
+            >
+              📺 Public Waiting Room
+            </Link>
+            <Link
+              to="/track-queue"
+              className="py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold text-center transition"
+            >
+              📱 Track My Queue
+            </Link>
+          </div>
         </div>
 
-        {/* Footer info */}
         <p className="text-center text-[11px] text-slate-500 mt-6">
-          MedQueue AI • 100% Frontend Architecture • LocalStorage Enabled
+          MedQueue AI • Outpatient Clinical Triage &amp; Queue Management
         </p>
       </div>
     </div>

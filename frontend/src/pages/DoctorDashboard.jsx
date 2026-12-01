@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { calculateWaitingTime } from '../utils/timeUtils';
 import PreviousRecordsAndAISummaryPanel from '../components/medical/PreviousRecordsAndAISummaryPanel';
+import ClinicalGuidelinesRAGPanel from '../components/medical/ClinicalGuidelinesRAGPanel';
 
 export default function DoctorDashboard() {
   const navigate = useNavigate();
@@ -264,6 +265,13 @@ export default function DoctorDashboard() {
               </div>
             )}
           </div>
+
+          {/* Evidence-Based Clinical Guidelines (RAG) */}
+          <ClinicalGuidelinesRAGPanel
+            encounterId={activePatient?.encounterId || 'ENC-ACTIVE'}
+            chiefComplaint={activePatient?.chiefComplaint || (Array.isArray(activePatient?.symptoms) ? activePatient.symptoms.join(' ') : '')}
+            symptoms={Array.isArray(activePatient?.symptoms) ? activePatient.symptoms : []}
+          />
         </div>
 
 

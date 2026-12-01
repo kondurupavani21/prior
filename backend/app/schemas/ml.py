@@ -48,6 +48,7 @@ class TriagePredictionResponse(BaseModel):
     predicted_acuity: int = Field(..., ge=1, le=5)
     acuity_label: str
     urgency_tier: str = Field(..., description="HIGH (Acuity 1-2), MEDIUM (Acuity 3), LOW (Acuity 4-5)")
+    triage_category: str = Field(default="LOW", description="4-tier clinical triage category: CRITICAL, HIGH, MEDIUM, or LOW")
     confidence: float = Field(..., ge=0.0, le=1.0)
     probabilities: List[AcuityProbability]
     model_used: str
@@ -77,6 +78,12 @@ class ModelEvaluationSummary(BaseModel):
     macro_f1: float
     balanced_accuracy: float
     accuracy: float
+    precision: float = 0.0
+    recall: float = 0.0
+    roc_auc: Optional[float] = None
+    critical_recall: float = 0.0
+    high_recall: float = 0.0
+    emergency_fnr: float = 0.0
     per_class_f1: Dict[str, float]
     confusion_matrix: List[List[int]]
 

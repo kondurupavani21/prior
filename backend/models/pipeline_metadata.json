@@ -97,16 +97,16 @@
   ],
   "class_labels": {
     "1": "Critical / Immediate Resuscitation",
-    "2": "Emergent",
-    "3": "Urgent",
-    "4": "Less Urgent",
-    "5": "Non-Urgent"
+    "2": "Emergent / High",
+    "3": "Urgent / Medium",
+    "4": "Less Urgent / Low",
+    "5": "Non-Urgent / Low"
   },
   "target_leakage_safeguards": [
     "disposition",
     "ed_los_hours"
   ],
-  "trained_at": "2026-10-29T08:57:21.497473+00:00",
+  "trained_at": "2026-12-01T09:34:01.095895+00:00",
   "train_samples": 28000,
   "val_samples": 7000
 }

@@ -7,10 +7,21 @@ import { getWaitingMinutes } from './timeUtils.js';
 export function sortQueue(queue = [], sortBy = 'priority') {
   const items = [...queue];
 
+  const getTierRank = (item) => {
+    const sev = String(item.severity || '').toUpperCase();
+    if (sev === 'CRITICAL' || item.emergencyRisk) return 4;
+    if (sev === 'HIGH') return 3;
+    if (sev === 'MEDIUM') return 2;
+    return 1;
+  };
+
   switch (sortBy) {
     case 'priority':
-      // Higher priority score first. If tied, earlier queueEntryTime first (FCFS tie-break)
+    default:
+      // Clinical urgency primary (CRITICAL -> HIGH -> MEDIUM -> LOW, then score), registration time secondary tie-breaker
       return items.sort((a, b) => {
+        const tierDiff = getTierRank(b) - getTierRank(a);
+        if (tierDiff !== 0) return tierDiff;
         const scoreA = Number(a.priorityScore) || 0;
         const scoreB = Number(b.priorityScore) || 0;
         if (scoreB !== scoreA) {
@@ -20,25 +31,6 @@ export function sortQueue(queue = [], sortBy = 'priority') {
         const timeB = new Date(b.queueEntryTime || 0).getTime();
         return timeA - timeB;
       });
-
-    case 'waitingTime':
-      // Longest waiting time first (highest minutes)
-      return items.sort((a, b) => {
-        const waitA = getWaitingMinutes(a.queueEntryTime);
-        const waitB = getWaitingMinutes(b.queueEntryTime);
-        return waitB - waitA;
-      });
-
-    case 'fcfs':
-      // Strictly First-Come-First-Served by queue entry time
-      return items.sort((a, b) => {
-        const timeA = new Date(a.queueEntryTime || 0).getTime();
-        const timeB = new Date(b.queueEntryTime || 0).getTime();
-        return timeA - timeB;
-      });
-
-    default:
-      return items;
   }
 }
 

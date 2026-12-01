@@ -14,6 +14,8 @@ from app.routers.summaries import router as summaries_router
 from app.routers.simulation import router as simulation_router
 from app.routers.announcements import router as announcements_router
 from app.routers.previous_consultations import router as previous_consultations_router
+from app.routers.rag import router as rag_router
+from app.routers.patient_dashboard import router as patient_dashboard_router
 
 __all__ = [
     "health_router",
@@ -31,5 +33,7 @@ __all__ = [
     "simulation_router",
     "announcements_router",
     "previous_consultations_router",
+    "rag_router",
+    "patient_dashboard_router",
 ]
 

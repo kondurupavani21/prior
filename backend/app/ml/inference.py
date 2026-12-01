@@ -36,6 +36,14 @@ ACUITY_TIERS = {
     5: "LOW",
 }
 
+ACUITY_FOUR_TIERS = {
+    1: "CRITICAL",
+    2: "HIGH",
+    3: "MEDIUM",
+    4: "LOW",
+    5: "LOW",
+}
+
 
 class TriageMLPredictor:
     """Inference service maintaining cached trained models and metadata."""
@@ -97,7 +105,7 @@ class TriageMLPredictor:
         return ModelStatusResponse(
             is_trained=is_trained,
             available_models=available,
-            default_model="model_b_random_forest" if "model_b_random_forest" in available else (available[0] if available else "none"),
+            default_model="model_b_xgboost" if "model_b_xgboost" in available else ("model_b_random_forest" if "model_b_random_forest" in available else (available[0] if available else "none")),
             trained_at=meta.get("trained_at"),
             dataset_records=meta.get("train_samples", 0) + meta.get("val_samples", 0),
             features_count={
@@ -124,6 +132,12 @@ class TriageMLPredictor:
                 macro_f1=m["macro_f1"],
                 balanced_accuracy=m["balanced_accuracy"],
                 accuracy=m["accuracy"],
+                precision=m.get("precision", 0.0),
+                recall=m.get("recall", 0.0),
+                roc_auc=m.get("roc_auc"),
+                critical_recall=m.get("critical_recall", 0.0),
+                high_recall=m.get("high_recall", 0.0),
+                emergency_fnr=m.get("emergency_fnr", 0.0),
                 per_class_f1=m["per_class_f1"],
                 confusion_matrix=m["confusion_matrix"],
             )
@@ -314,9 +328,11 @@ class TriageMLPredictor:
         if emergency_eval.is_emergency:
             is_emergency = True
             urgency_tier = "HIGH"
+            triage_category = "CRITICAL"
             predicted_class = min(predicted_class, 1)
         else:
             urgency_tier = ACUITY_TIERS.get(predicted_class, "MEDIUM")
+            triage_category = ACUITY_FOUR_TIERS.get(predicted_class, "MEDIUM")
             is_emergency = predicted_class <= 2
 
         # 5. Extract contributing clinical factors
@@ -354,6 +370,7 @@ class TriageMLPredictor:
             predicted_acuity=predicted_class,
             acuity_label=ACUITY_LABELS.get(predicted_class, f"Acuity {predicted_class}"),
             urgency_tier=urgency_tier,
+            triage_category=triage_category,
             confidence=confidence,
             probabilities=probabilities_list,
             model_used=selected_model_name,

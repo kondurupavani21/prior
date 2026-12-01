@@ -1,0 +1,2151 @@
+{
+  "users": [
+    {
+      "user_id": "USR-DOC-001",
+      "email": "doctor@medqueue.org",
+      "full_name": "Dr. Sarah Rao, MD",
+      "hashed_password": "$2b$12$yPdX85XUPvqnXs8c1ijrauEtTo6auvtgAt1HknYR2EPtQSGp6bTOG",
+      "role": "Doctor",
+      "department": "General Medicine",
+      "is_active": true,
+      "created_at": "2026-12-01T09:38:05.872739+00:00",
+      "_id": "6b0e957d129a034d5478f583"
+    },
+    {
+      "user_id": "USR-REC-001",
+      "email": "receptionist@medqueue.org",
+      "full_name": "Priya Sharma",
+      "hashed_password": "$2b$12$ev7CIHYGK9ipxRSzrvkCzeFC6X68sutn.//cCeGZoddbMN585F6yS",
+      "role": "Receptionist",
+      "department": "Patient Registration",
+      "is_active": true,
+      "created_at": "2026-12-01T09:38:06.077269+00:00",
+      "_id": "6b0e957e129a034d5478f584"
+    },
+    {
+      "user_id": "USR-ADM-001",
+      "email": "admin@medqueue.org",
+      "full_name": "System Administrator",
+      "hashed_password": "$2b$12$irSH4TGhIZvLnJ9lOJ7Gp.tgRFQHt.D48ZmVuyC9HM72E83Z8IR0y",
+      "role": "Admin",
+      "department": "Clinical Informatics",
+      "is_active": true,
+      "created_at": "2026-12-01T09:38:39.537486+00:00",
+      "_id": "6b0e959f129a034d5478f712"
+    }
+  ],
+  "patients": [],
+  "encounters": [],
+  "medical_documents": [],
+  "document_extractions": [
+    {
+      "document_id": "DOC-20261201-0F18D0",
+      "patient_code": "PAT-1001",
+      "extracted_text": "APOLLO CLINIC CONSULTATION NOTE\nDate: 12-08-2025\nPatient: Suresh Babu\nDiagnosis: Hypertension, Type 2 Diabetes\nRx: Metformin 500mg, Amlodipine 5mg\nAllergies: Penicillin",
+      "extracted_fields": [
+        {
+          "field_name": "patient_name",
+          "extracted_value": "Suresh Babu",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "document_date",
+          "extracted_value": "12-08-2025",
+          "corrected_value": null,
+          "confidence": 0.94,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "condition",
+          "extracted_value": "Hypertension",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "condition",
+          "extracted_value": "Type 2 Diabetes",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "medication",
+          "extracted_value": "Metformin 500mg",
+          "corrected_value": null,
+          "confidence": 0.88,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "medication",
+          "extracted_value": "Amlodipine 5mg",
+          "corrected_value": null,
+          "confidence": 0.88,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "allergy",
+          "extracted_value": "Penicillin",
+          "corrected_value": null,
+          "confidence": 0.86,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "diagnosis",
+          "extracted_value": "Hypertension, Type 2 Diabetes",
+          "corrected_value": null,
+          "confidence": 0.86,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [],
+      "extracted_medications": [
+        {
+          "medicine_name": "Metformin",
+          "dosage": "500mg",
+          "frequency": null,
+          "duration": null,
+          "instructions": null,
+          "confidence": 0.88,
+          "is_uncertain": false
+        },
+        {
+          "medicine_name": "Amlodipine",
+          "dosage": "5mg",
+          "frequency": null,
+          "duration": null,
+          "instructions": null,
+          "confidence": 0.88,
+          "is_uncertain": false
+        }
+      ],
+      "ocr_engine": "Direct-Text-Stream-Reader",
+      "created_at": "2026-12-01T09:38:10.622571+00:00",
+      "_id": "6b0e9582129a034d5478f5ad"
+    },
+    {
+      "document_id": "DOC-20261201-66918B",
+      "patient_code": "PAT-1001",
+      "extracted_text": "Illegible scan with corrupt diagnosis: Asthma",
+      "extracted_fields": [
+        {
+          "field_name": "condition",
+          "extracted_value": "Asthma",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "diagnosis",
+          "extracted_value": "Asthma",
+          "corrected_value": null,
+          "confidence": 0.86,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [],
+      "extracted_medications": [],
+      "ocr_engine": "Direct-Text-Stream-Reader",
+      "created_at": "2026-12-01T09:38:11.080812+00:00",
+      "_id": "6b0e9583129a034d5478f5b9"
+    },
+    {
+      "document_id": "DOC-20261201-5A0453",
+      "patient_code": "PAT-1001",
+      "extracted_text": "--- [Page 1] ---\nCLINICAL LAB REPORT Patient: Kavita Reddy Date: 2025-10-15 HbA1c: 8.4% Fasting Blood Sugar: 165 mg/dL Rx: Metformin 500mg",
+      "extracted_fields": [
+        {
+          "field_name": "patient_name",
+          "extracted_value": "Kavita Reddy",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "document_date",
+          "extracted_value": "2025-10-15",
+          "corrected_value": null,
+          "confidence": 0.94,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "medication",
+          "extracted_value": "Metformin 500mg",
+          "corrected_value": null,
+          "confidence": 0.88,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [
+        {
+          "test_name": "HbA1c",
+          "result_value": "8.4",
+          "unit": "%",
+          "reference_range": "4.0 - 5.6",
+          "is_abnormal": true,
+          "flag": "HIGH",
+          "confidence": 0.92,
+          "is_uncertain": false
+        },
+        {
+          "test_name": "Fasting Blood Sugar",
+          "result_value": "165",
+          "unit": "mg/dL",
+          "reference_range": "70 - 99",
+          "is_abnormal": true,
+          "flag": "HIGH",
+          "confidence": 0.92,
+          "is_uncertain": false
+        }
+      ],
+      "extracted_medications": [
+        {
+          "medicine_name": "Metformin",
+          "dosage": "500mg",
+          "frequency": null,
+          "duration": null,
+          "instructions": null,
+          "confidence": 0.88,
+          "is_uncertain": false
+        }
+      ],
+      "ocr_engine": "pypdf-Direct-Text-Extractor-v5.0",
+      "created_at": "2026-12-01T09:38:21.650399+00:00",
+      "_id": "6b0e958d129a034d5478f61e"
+    },
+    {
+      "document_id": "DOC-20261201-F628E1",
+      "patient_code": "PAT-1001",
+      "extracted_text": "METROPOLIS HEALTHCARE LABS\nPatient Name: Vijay Kumar\nDate: 2025-10-20\nSerum Creatinine: 2.8 mg/dL\nHemoglobin: 9.1 g/dL\nKnown Allergies: Penicillin\nRx: Amlodipine 5mg OD",
+      "extracted_fields": [
+        {
+          "field_name": "patient_name",
+          "extracted_value": "Vijay Kumar",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "document_date",
+          "extracted_value": "2025-10-20",
+          "corrected_value": null,
+          "confidence": 0.94,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "medication",
+          "extracted_value": "Amlodipine 5mg",
+          "corrected_value": null,
+          "confidence": 0.88,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "allergy",
+          "extracted_value": "Penicillin",
+          "corrected_value": null,
+          "confidence": 0.86,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [
+        {
+          "test_name": "Serum Creatinine",
+          "result_value": "2.8",
+          "unit": "mg/dL",
+          "reference_range": "0.7 - 1.3",
+          "is_abnormal": true,
+          "flag": "HIGH",
+          "confidence": 0.92,
+          "is_uncertain": false
+        },
+        {
+          "test_name": "Hemoglobin",
+          "result_value": "9.1",
+          "unit": "g/dL",
+          "reference_range": "13.5 - 17.5",
+          "is_abnormal": true,
+          "flag": "LOW",
+          "confidence": 0.92,
+          "is_uncertain": false
+        }
+      ],
+      "extracted_medications": [
+        {
+          "medicine_name": "Amlodipine",
+          "dosage": "5mg",
+          "frequency": "OD",
+          "duration": null,
+          "instructions": null,
+          "confidence": 0.88,
+          "is_uncertain": false
+        }
+      ],
+      "ocr_engine": "Tesseract-OCR-Engine-v5.0",
+      "created_at": "2026-12-01T09:38:22.929332+00:00",
+      "_id": "6b0e958e129a034d5478f624"
+    },
+    {
+      "document_id": "DOC-20261201-7426AE",
+      "patient_code": "PAT-1001",
+      "extracted_text": "HOSPITAL RECORD\nPatient: Sunil Gavaskar\nDate: 2025-09-01\nDiagnosis: Hypertension",
+      "extracted_fields": [
+        {
+          "field_name": "patient_name",
+          "extracted_value": "Sunil Gavaskar",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "document_date",
+          "extracted_value": "2025-09-01",
+          "corrected_value": null,
+          "confidence": 0.94,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "condition",
+          "extracted_value": "Hypertension",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "diagnosis",
+          "extracted_value": "Hypertension",
+          "corrected_value": null,
+          "confidence": 0.86,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [],
+      "extracted_medications": [],
+      "ocr_engine": "Direct-Text-Stream-Reader",
+      "created_at": "2026-12-01T09:38:25.772605+00:00",
+      "_id": "6b0e9591129a034d5478f630"
+    },
+    {
+      "document_id": "DOC-20261201-42EDF4",
+      "patient_code": "PAT-1001",
+      "extracted_text": "HOSPITAL RECORD\nPatient: Meena Kumari\nDate: 2025-09-01\nDiagnosis: Migraine",
+      "extracted_fields": [
+        {
+          "field_name": "patient_name",
+          "extracted_value": "Meena Kumari",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "document_date",
+          "extracted_value": "2025-09-01",
+          "corrected_value": null,
+          "confidence": 0.94,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "condition",
+          "extracted_value": "Migraine",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "diagnosis",
+          "extracted_value": "Migraine",
+          "corrected_value": null,
+          "confidence": 0.86,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [],
+      "extracted_medications": [],
+      "ocr_engine": "Direct-Text-Stream-Reader",
+      "created_at": "2026-12-01T09:38:25.780941+00:00",
+      "_id": "6b0e9591129a034d5478f633"
+    },
+    {
+      "document_id": "DOC-20261201-2787FE",
+      "patient_code": "PAT-1001",
+      "extracted_text": "ANONYMOUS LAB TEST STRIP\nDate: 2025-09-01\nFasting Blood Sugar: 110 mg/dL",
+      "extracted_fields": [
+        {
+          "field_name": "document_date",
+          "extracted_value": "2025-09-01",
+          "corrected_value": null,
+          "confidence": 0.94,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [
+        {
+          "test_name": "Fasting Blood Sugar",
+          "result_value": "110",
+          "unit": "mg/dL",
+          "reference_range": "70 - 99",
+          "is_abnormal": false,
+          "flag": null,
+          "confidence": 0.92,
+          "is_uncertain": false
+        }
+      ],
+      "extracted_medications": [],
+      "ocr_engine": "Direct-Text-Stream-Reader",
+      "created_at": "2026-12-01T09:38:25.789514+00:00",
+      "_id": "6b0e9591129a034d5478f636"
+    },
+    {
+      "document_id": "DOC-20261201-9D970E",
+      "patient_code": "PAT-1001",
+      "extracted_text": "APOLLO LABS\nPatient: Deepak Verma\nDate: 2025-08-20\nSerum Creatinine: 1.9 mg/dL\nSerum Potassium: 5.2 mEq/L",
+      "extracted_fields": [
+        {
+          "field_name": "patient_name",
+          "extracted_value": "Deepak Verma",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "document_date",
+          "extracted_value": "2025-08-20",
+          "corrected_value": null,
+          "confidence": 0.94,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [
+        {
+          "test_name": "Serum Creatinine",
+          "result_value": "1.9",
+          "unit": "mg/dL",
+          "reference_range": "0.7 - 1.3",
+          "is_abnormal": true,
+          "flag": "HIGH",
+          "confidence": 0.92,
+          "is_uncertain": false
+        },
+        {
+          "test_name": "Serum Potassium",
+          "result_value": "5.2",
+          "unit": "mEq/L",
+          "reference_range": "3.5 - 5.0",
+          "is_abnormal": false,
+          "flag": null,
+          "confidence": 0.92,
+          "is_uncertain": false
+        }
+      ],
+      "extracted_medications": [],
+      "ocr_engine": "Direct-Text-Stream-Reader",
+      "created_at": "2026-12-01T09:38:26.719023+00:00",
+      "_id": "6b0e9592129a034d5478f63e"
+    },
+    {
+      "document_id": "DOC-20261201-E03DCD",
+      "patient_code": "PAT-1001",
+      "extracted_text": "Patient Name: Suresh Babu\nAdmission Date: 2026-10-01\nDischarge Date: 2026-10-05\nDiagnosis: Type 2 Diabetes\nTreatment: IV fluids and glycemic control\nMetformin 500mg BD for 30 days\nFollow-up Instructions: Review after 2 weeks",
+      "extracted_fields": [
+        {
+          "field_name": "patient_name",
+          "extracted_value": "Suresh Babu",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "document_date",
+          "extracted_value": "2026-10-01",
+          "corrected_value": null,
+          "confidence": 0.94,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "condition",
+          "extracted_value": "Type 2 Diabetes",
+          "corrected_value": null,
+          "confidence": 0.9,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "medication",
+          "extracted_value": "Metformin 500mg",
+          "corrected_value": null,
+          "confidence": 0.88,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "admission_date",
+          "extracted_value": "2026-10-01",
+          "corrected_value": null,
+          "confidence": 0.91,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "discharge_date",
+          "extracted_value": "2026-10-05",
+          "corrected_value": null,
+          "confidence": 0.91,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "diagnosis",
+          "extracted_value": "Type 2 Diabetes",
+          "corrected_value": null,
+          "confidence": 0.86,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "treatment",
+          "extracted_value": "IV fluids and glycemic control",
+          "corrected_value": null,
+          "confidence": 0.82,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        },
+        {
+          "field_name": "follow_up_instructions",
+          "extracted_value": "Review after 2 weeks",
+          "corrected_value": null,
+          "confidence": 0.84,
+          "is_uncertain": false,
+          "status": "UNVERIFIED"
+        }
+      ],
+      "extracted_labs": [],
+      "extracted_medications": [
+        {
+          "medicine_name": "Metformin",
+          "dosage": "500mg",
+          "frequency": "BD",
+          "duration": "30 days",
+          "instructions": null,
+          "confidence": 0.88,
+          "is_uncertain": false
+        }
+      ],
+      "ocr_engine": "Direct-Text-Stream-Reader",
+      "created_at": "2026-12-01T09:38:37.475113+00:00",
+      "_id": "6b0e959d129a034d5478f6da"
+    }
+  ],
+  "previous_consultations": [
+    {
+      "consultation_id": "PCON-20261201-D4993C",
+      "patient_code": "PAT-1001",
+      "encounter_id": null,
+      "facility_name": "Fortis Hospital - Dr. S. Sen",
+      "doctor_name": null,
+      "consultation_date": "2025-08-14",
+      "previous_symptoms": [
+        "Exertional dyspnea",
+        "leg edema"
+      ],
+      "previous_diagnosis": "Congestive Heart Failure Stage B",
+      "previous_investigations": [],
+      "treatment_prescribed": "Furosemide 40mg OD, Ramipril 2.5mg OD",
+      "medicines_taken": [
+        "Took Ramipril irregularly"
+      ],
+      "duration_of_treatment": null,
+      "treatment_response": "WORSENED",
+      "side_effects_reported": null,
+      "source_provenance": "PATIENT_REPORTED",
+      "is_verified": false,
+      "verified_by": null,
+      "verified_at": null,
+      "notes": null,
+      "created_at": "2026-12-01T09:38:26.710524+00:00",
+      "updated_at": "2026-12-01T09:38:26.710524+00:00",
+      "_id": "6b0e9592129a034d5478f63b"
+    },
+    {
+      "consultation_id": "PCON-20261201-F725E4",
+      "patient_code": "PAT-1001",
+      "encounter_id": null,
+      "facility_name": "Neighborhood Clinic",
+      "doctor_name": null,
+      "consultation_date": "2025-10-25",
+      "previous_symptoms": [
+        "Headache"
+      ],
+      "previous_diagnosis": "Tension Headache",
+      "previous_investigations": [],
+      "treatment_prescribed": "Naproxen 250mg",
+      "medicines_taken": [],
+      "duration_of_treatment": null,
+      "treatment_response": "UNCHANGED",
+      "side_effects_reported": null,
+      "source_provenance": "PATIENT_REPORTED",
+      "is_verified": false,
+      "verified_by": null,
+      "verified_at": null,
+      "notes": null,
+      "created_at": "2026-12-01T09:38:27.644631+00:00",
+      "updated_at": "2026-12-01T09:38:27.644631+00:00",
+      "_id": "6b0e9593129a034d5478f649"
+    }
+  ],
+  "medical_history": [],
+  "triage_assessments": [],
+  "queue_entries": [],
+  "doctor_overrides": [],
+  "ai_summaries": [],
+  "consultations": [
+    {
+      "consultation_id": "CON-F0E79A85",
+      "patient_code": "PAT-1001",
+      "patient_name": "Meena Kumari",
+      "encounter_id": "ENC-20261201-E063C1",
+      "doctor_name": "Dr. Attending",
+      "consultation_date": "2026-12-01",
+      "consultation_time": "09:38 AM",
+      "diagnosis": "Acute Bronchitis",
+      "symptoms": [],
+      "prescription": [
+        {
+          "medicine": "Azithromycin",
+          "dosage": "500mg"
+        }
+      ],
+      "vital_signs": {},
+      "notes": "Hydration and rest advised.",
+      "follow_up_date": null,
+      "ai_priority": null,
+      "ai_urgency_score": null,
+      "created_at": "2026-12-01T09:38:39.289321+00:00",
+      "_id": "6b0e959f129a034d5478f710"
+    }
+  ],
+  "announcement_events": [],
+  "audit_events": [
+    {
+      "audit_id": "AUD-6c8cfb1053",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:06.757081+00:00",
+      "details": "Registered new patient Venkateswara Rao (PAT-1001)",
+      "_id": "6b0e957e129a034d5478f588"
+    },
+    {
+      "audit_id": "AUD-e5fd5445a4",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-257476",
+      "timestamp": "2026-12-01T09:38:06.762753+00:00",
+      "details": "Encounter created for Venkateswara Rao (PAT-1001), emergency=False",
+      "_id": "6b0e957e129a034d5478f58a"
+    },
+    {
+      "audit_id": "AUD-392db901a3",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:06.769468+00:00",
+      "details": "Token 1 issued for Venkateswara Rao (Priority 2)",
+      "_id": "6b0e957e129a034d5478f58c"
+    },
+    {
+      "audit_id": "AUD-4a9518a8e5",
+      "action": "PATIENT_CALLED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:06.778670+00:00",
+      "details": "Called Token 1 to Room 3",
+      "_id": "6b0e957e129a034d5478f58f"
+    },
+    {
+      "audit_id": "AUD-33dceaa7c9",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:07.263650+00:00",
+      "details": "Registered new patient Pavani Konduru (PAT-1001)",
+      "_id": "6b0e957f129a034d5478f592"
+    },
+    {
+      "audit_id": "AUD-82b678bf1c",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-819208",
+      "timestamp": "2026-12-01T09:38:07.269583+00:00",
+      "details": "Encounter created for Pavani Konduru (PAT-1001), emergency=False",
+      "_id": "6b0e957f129a034d5478f594"
+    },
+    {
+      "audit_id": "AUD-f7c6789b60",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:07.274069+00:00",
+      "details": "Token 1 issued for Pavani Konduru (Priority 3)",
+      "_id": "6b0e957f129a034d5478f596"
+    },
+    {
+      "audit_id": "AUD-631a7ca6e2",
+      "action": "PATIENT_CALLED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Priya Sharma (Receptionist)",
+      "timestamp": "2026-12-01T09:38:07.278979+00:00",
+      "details": "Called Token 1 to Reception Booth 1",
+      "_id": "6b0e957f129a034d5478f598"
+    },
+    {
+      "audit_id": "AUD-2e55f3de3b",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:07.503563+00:00",
+      "details": "Registered new patient Patient (PAT-1001)",
+      "_id": "6b0e957f129a034d5478f59b"
+    },
+    {
+      "audit_id": "AUD-7f7dd60995",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-E16E0E",
+      "timestamp": "2026-12-01T09:38:07.508250+00:00",
+      "details": "Encounter created for Patient (PAT-1001), emergency=False",
+      "_id": "6b0e957f129a034d5478f59d"
+    },
+    {
+      "audit_id": "AUD-276a9db656",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:07.512626+00:00",
+      "details": "Token 1 issued for Patient (Priority 3)",
+      "_id": "6b0e957f129a034d5478f59f"
+    },
+    {
+      "audit_id": "AUD-d8dbf1a3a4",
+      "action": "PATIENT_CALLED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Attending Physician (Doctor)",
+      "timestamp": "2026-12-01T09:38:07.518003+00:00",
+      "details": "Called Token 1 to Room 1",
+      "_id": "6b0e957f129a034d5478f5a1"
+    },
+    {
+      "audit_id": "AUD-9eeec5645a",
+      "action": "USER_CREATED",
+      "user_id": "USR-8B0E4FBC",
+      "user_role": "Doctor",
+      "timestamp": "2026-12-01T09:38:09.064261+00:00",
+      "details": "Registered user newdoctor@hospital.org with role Doctor",
+      "_id": "6b0e9581129a034d5478f5a6"
+    },
+    {
+      "audit_id": "AUD-1d328261c0",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:10.597692+00:00",
+      "details": "Registered new patient Suresh Babu (PAT-1001)",
+      "_id": "6b0e9582129a034d5478f5ab"
+    },
+    {
+      "audit_id": "AUD-f4fa685c32",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-0F18D0",
+      "timestamp": "2026-12-01T09:38:10.622571+00:00",
+      "details": "Uploaded document 'prescription.txt' for patient PAT-1001, category=PRESCRIPTION, match=MATCHED",
+      "_id": "6b0e9582129a034d5478f5ae"
+    },
+    {
+      "audit_id": "AUD-a8f2381ec8",
+      "action": "DOCUMENT_VERIFIED",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-0F18D0",
+      "timestamp": "2026-12-01T09:38:10.849725+00:00",
+      "details": "Document DOC-20261201-0F18D0 marked as VERIFIED by Dr. Sarah Rao, MD (Doctor)",
+      "_id": "6b0e9582129a034d5478f5b4"
+    },
+    {
+      "audit_id": "AUD-25043280d0",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:11.074302+00:00",
+      "details": "Registered new patient Suresh Babu (PAT-1001)",
+      "_id": "6b0e9583129a034d5478f5b7"
+    },
+    {
+      "audit_id": "AUD-f224e84e65",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-66918B",
+      "timestamp": "2026-12-01T09:38:11.080812+00:00",
+      "details": "Uploaded document 'corrupt.txt' for patient PAT-1001, category=PRESCRIPTION, match=UNCERTAIN",
+      "_id": "6b0e9583129a034d5478f5ba"
+    },
+    {
+      "audit_id": "AUD-f9f6c464c8",
+      "action": "DOCUMENT_REJECTED",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-66918B",
+      "timestamp": "2026-12-01T09:38:11.303716+00:00",
+      "details": "Document DOC-20261201-66918B marked as REJECTED by Dr. Sarah Rao, MD (Doctor)",
+      "_id": "6b0e9583129a034d5478f5bb"
+    },
+    {
+      "audit_id": "AUD-5d05eb336c",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:11.949406+00:00",
+      "details": "Registered new patient Ramesh Gupta (PAT-1001)",
+      "_id": "6b0e9583129a034d5478f5be"
+    },
+    {
+      "audit_id": "AUD-74dba941d2",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-DBABA0",
+      "timestamp": "2026-12-01T09:38:11.954135+00:00",
+      "details": "Encounter created for Ramesh Gupta (PAT-1001), emergency=True",
+      "_id": "6b0e9583129a034d5478f5c0"
+    },
+    {
+      "audit_id": "AUD-9d11be607d",
+      "action": "SUMMARY_GENERATED",
+      "resource_type": "ai_summary",
+      "resource_id": "SUM-81F9A7D3",
+      "timestamp": "2026-12-01T09:38:11.960335+00:00",
+      "details": "Generated clinical summary for encounter ENC-20261201-DBABA0 using mock_clinical_llm_summarizer",
+      "_id": "6b0e9583129a034d5478f5c1"
+    },
+    {
+      "audit_id": "AUD-9660e459f3",
+      "action": "SUMMARY_REVIEWED",
+      "resource_type": "ai_summary",
+      "resource_id": "SUM-81F9A7D3",
+      "timestamp": "2026-12-01T09:38:11.974240+00:00",
+      "details": "Summary for encounter ENC-20261201-DBABA0 marked as ACCEPTED by USR-DOC-001",
+      "_id": "6b0e9583129a034d5478f5c2"
+    },
+    {
+      "audit_id": "AUD-e77b31b0e8",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:12.659839+00:00",
+      "details": "Registered new patient Sita Devi (PAT-1001)",
+      "_id": "6b0e9584129a034d5478f5c5"
+    },
+    {
+      "audit_id": "AUD-ee235b098a",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-1F4A56",
+      "timestamp": "2026-12-01T09:38:12.664650+00:00",
+      "details": "Encounter created for Sita Devi (PAT-1001), emergency=False",
+      "_id": "6b0e9584129a034d5478f5c7"
+    },
+    {
+      "audit_id": "AUD-7218d5a2cd",
+      "action": "SUMMARY_GENERATED",
+      "resource_type": "ai_summary",
+      "resource_id": "SUM-78DE1677",
+      "timestamp": "2026-12-01T09:38:12.671909+00:00",
+      "details": "Generated clinical summary for encounter ENC-20261201-1F4A56 using mock_clinical_llm_summarizer",
+      "_id": "6b0e9584129a034d5478f5c8"
+    },
+    {
+      "audit_id": "AUD-a8579a8bf2",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:14.363861+00:00",
+      "details": "Registered new patient Hypoxic Patient Test (PAT-1001)",
+      "_id": "6b0e9586129a034d5478f5d0"
+    },
+    {
+      "audit_id": "AUD-593c9e3bb8",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-308827",
+      "timestamp": "2026-12-01T09:38:14.369396+00:00",
+      "details": "Encounter created for Hypoxic Patient Test (PAT-1001), emergency=True",
+      "_id": "6b0e9586129a034d5478f5d2"
+    },
+    {
+      "audit_id": "AUD-7e63f3d386",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:14.373739+00:00",
+      "details": "Token 1 issued for Hypoxic Patient Test (Priority 1)",
+      "_id": "6b0e9586129a034d5478f5d4"
+    },
+    {
+      "audit_id": "AUD-17cf2f7362",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:15.158851+00:00",
+      "details": "Registered new patient Chest Pain Patient (PAT-1001)",
+      "_id": "6b0e9587129a034d5478f5d9"
+    },
+    {
+      "audit_id": "AUD-335b553159",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-DE72F4",
+      "timestamp": "2026-12-01T09:38:15.163291+00:00",
+      "details": "Encounter created for Chest Pain Patient (PAT-1001), emergency=True",
+      "_id": "6b0e9587129a034d5478f5db"
+    },
+    {
+      "audit_id": "AUD-25776e5da1",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:15.384654+00:00",
+      "details": "Registered new patient Missing Vitals Patient (PAT-1001)",
+      "_id": "6b0e9587129a034d5478f5de"
+    },
+    {
+      "audit_id": "AUD-166a864cf3",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-944489",
+      "timestamp": "2026-12-01T09:38:15.389958+00:00",
+      "details": "Encounter created for Missing Vitals Patient (PAT-1001), emergency=False",
+      "_id": "6b0e9587129a034d5478f5e0"
+    },
+    {
+      "audit_id": "AUD-69ab3ca9f8",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:15.606847+00:00",
+      "details": "Registered new patient Queue Patient 1 (PAT-1001)",
+      "_id": "6b0e9587129a034d5478f5e3"
+    },
+    {
+      "audit_id": "AUD-6e73de6fd3",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-A3873A",
+      "timestamp": "2026-12-01T09:38:15.611501+00:00",
+      "details": "Encounter created for Queue Patient 1 (PAT-1001), emergency=False",
+      "_id": "6b0e9587129a034d5478f5e5"
+    },
+    {
+      "audit_id": "AUD-019d9e33b4",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:15.618157+00:00",
+      "details": "Token 1 issued for Queue Patient 1 (Priority 3)",
+      "_id": "6b0e9587129a034d5478f5e7"
+    },
+    {
+      "audit_id": "AUD-c8f5785a0a",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1002",
+      "timestamp": "2026-12-01T09:38:15.623080+00:00",
+      "details": "Registered new patient Queue Patient 2 (PAT-1002)",
+      "_id": "6b0e9587129a034d5478f5e9"
+    },
+    {
+      "audit_id": "AUD-e48e2f8b5c",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-1AB6C8",
+      "timestamp": "2026-12-01T09:38:15.633237+00:00",
+      "details": "Encounter created for Queue Patient 2 (PAT-1002), emergency=False",
+      "_id": "6b0e9587129a034d5478f5eb"
+    },
+    {
+      "audit_id": "AUD-223374d8cf",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-002",
+      "timestamp": "2026-12-01T09:38:15.638347+00:00",
+      "details": "Token 2 issued for Queue Patient 2 (Priority 3)",
+      "_id": "6b0e9587129a034d5478f5ed"
+    },
+    {
+      "audit_id": "AUD-0e1a751831",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:16.164450+00:00",
+      "details": "Registered new patient Ravi Kumar (PAT-1001)",
+      "_id": "6b0e9588129a034d5478f5f1"
+    },
+    {
+      "audit_id": "AUD-ec67defa44",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:16.421347+00:00",
+      "details": "Registered new patient Sunita Devi (PAT-1001)",
+      "_id": "6b0e9588129a034d5478f5f4"
+    },
+    {
+      "audit_id": "AUD-7e0aec55bd",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:16.754990+00:00",
+      "details": "Registered new patient Aarav Sharma (PAT-1001)",
+      "_id": "6b0e9588129a034d5478f5f7"
+    },
+    {
+      "audit_id": "AUD-f3a8e92384",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-57B210",
+      "timestamp": "2026-12-01T09:38:16.764183+00:00",
+      "details": "Encounter created for Aarav Sharma (PAT-1001), emergency=False",
+      "_id": "6b0e9588129a034d5478f5f9"
+    },
+    {
+      "audit_id": "AUD-4f1ed450ee",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:17.073314+00:00",
+      "details": "Registered new patient Lakshmi Narayana (PAT-1001)",
+      "_id": "6b0e9589129a034d5478f5fc"
+    },
+    {
+      "audit_id": "AUD-bb3b2dce3a",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-E4E4DC",
+      "timestamp": "2026-12-01T09:38:17.081285+00:00",
+      "details": "Encounter created for Lakshmi Narayana (PAT-1001), emergency=True",
+      "_id": "6b0e9589129a034d5478f5fe"
+    },
+    {
+      "audit_id": "AUD-456a7e251c",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:17.570617+00:00",
+      "details": "Registered new patient Kalyani Rao (PAT-1001)",
+      "_id": "6b0e9589129a034d5478f601"
+    },
+    {
+      "audit_id": "AUD-7cc83b70d6",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-7FC489",
+      "timestamp": "2026-12-01T09:38:17.588135+00:00",
+      "details": "Encounter created for Kalyani Rao (PAT-1001), emergency=True",
+      "_id": "6b0e9589129a034d5478f603"
+    },
+    {
+      "audit_id": "AUD-1ca3c894be",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:17.956638+00:00",
+      "details": "Registered new patient Meera Patel (PAT-1001)",
+      "_id": "6b0e9589129a034d5478f606"
+    },
+    {
+      "audit_id": "AUD-db163abf02",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-233349",
+      "timestamp": "2026-12-01T09:38:17.963418+00:00",
+      "details": "Encounter created for Meera Patel (PAT-1001), emergency=False",
+      "_id": "6b0e9589129a034d5478f608"
+    },
+    {
+      "audit_id": "AUD-04c5a633b4",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:18.210521+00:00",
+      "details": "Registered new patient Venkat Raman (PAT-1001)",
+      "_id": "6b0e958a129a034d5478f60b"
+    },
+    {
+      "audit_id": "AUD-9f3a96e84a",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-E6DFC5",
+      "timestamp": "2026-12-01T09:38:18.218795+00:00",
+      "details": "Encounter created for Venkat Raman (PAT-1001), emergency=False",
+      "_id": "6b0e958a129a034d5478f60d"
+    },
+    {
+      "audit_id": "AUD-077533d4e9",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-CFC9B1",
+      "timestamp": "2026-12-01T09:38:18.225803+00:00",
+      "details": "Encounter created for Venkat Raman (PAT-1001), emergency=False",
+      "_id": "6b0e958a129a034d5478f60f"
+    },
+    {
+      "audit_id": "AUD-60c7e61f34",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:18.494455+00:00",
+      "details": "Registered new patient UniqueSearchableName (PAT-1001)",
+      "_id": "6b0e958a129a034d5478f612"
+    },
+    {
+      "audit_id": "AUD-c2609488e9",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:19.401613+00:00",
+      "details": "Registered new patient Priya Nair (PAT-1001)",
+      "_id": "6b0e958b129a034d5478f615"
+    },
+    {
+      "audit_id": "AUD-ecf790ae0d",
+      "action": "PREVIOUS_CONSULTATION_RECORDED",
+      "resource_type": "previous_consultation",
+      "resource_id": "PCON-20261201-19AF86",
+      "timestamp": "2026-12-01T09:38:19.415182+00:00",
+      "details": "Recorded previous consultation at City Health PolyClinic - Dr. V. Rao for PAT-1001",
+      "_id": "6b0e958b129a034d5478f617"
+    },
+    {
+      "audit_id": "AUD-f2ed1323a7",
+      "action": "PREVIOUS_CONSULTATION_UPDATED",
+      "resource_type": "previous_consultation",
+      "resource_id": "PCON-20261201-19AF86",
+      "timestamp": "2026-12-01T09:38:19.439011+00:00",
+      "details": "Updated previous consultation PCON-20261201-19AF86 by Dr. Sarah Rao, MD (Doctor)",
+      "_id": "6b0e958b129a034d5478f618"
+    },
+    {
+      "audit_id": "AUD-cc7ce501d6",
+      "action": "PREVIOUS_CONSULTATION_UPDATED",
+      "resource_type": "previous_consultation",
+      "resource_id": "PCON-20261201-19AF86",
+      "timestamp": "2026-12-01T09:38:19.454514+00:00",
+      "details": "Updated previous consultation PCON-20261201-19AF86 by Dr. Sarah Rao, MD",
+      "_id": "6b0e958b129a034d5478f619"
+    },
+    {
+      "audit_id": "AUD-01b85d272f",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:20.835921+00:00",
+      "details": "Registered new patient Kavita Reddy (PAT-1001)",
+      "_id": "6b0e958c129a034d5478f61c"
+    },
+    {
+      "audit_id": "AUD-07c074dcaf",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-5A0453",
+      "timestamp": "2026-12-01T09:38:21.650399+00:00",
+      "details": "Uploaded document 'lab_report.pdf' for patient PAT-1001, category=LAB_REPORT, match=MATCHED",
+      "_id": "6b0e958d129a034d5478f61f"
+    },
+    {
+      "audit_id": "AUD-02481bace6",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:22.893985+00:00",
+      "details": "Registered new patient Vijay Kumar (PAT-1001)",
+      "_id": "6b0e958e129a034d5478f622"
+    },
+    {
+      "audit_id": "AUD-f9797d39d4",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-F628E1",
+      "timestamp": "2026-12-01T09:38:22.929332+00:00",
+      "details": "Uploaded document 'blood_report.png' for patient PAT-1001, category=LAB_REPORT, match=MATCHED",
+      "_id": "6b0e958e129a034d5478f625"
+    },
+    {
+      "audit_id": "AUD-196e2ec427",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:23.851061+00:00",
+      "details": "Registered new patient Gita Devi (PAT-1001)",
+      "_id": "6b0e958f129a034d5478f628"
+    },
+    {
+      "audit_id": "AUD-62907704b9",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:24.758808+00:00",
+      "details": "Registered new patient Mohan Lal (PAT-1001)",
+      "_id": "6b0e9590129a034d5478f62b"
+    },
+    {
+      "audit_id": "AUD-f0970ded50",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:25.764159+00:00",
+      "details": "Registered new patient Sunil Gavaskar (PAT-1001)",
+      "_id": "6b0e9591129a034d5478f62e"
+    },
+    {
+      "audit_id": "AUD-2171926dea",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-7426AE",
+      "timestamp": "2026-12-01T09:38:25.772605+00:00",
+      "details": "Uploaded document 'doc_match.txt' for patient PAT-1001, category=CLINICAL_NOTE, match=MATCHED",
+      "_id": "6b0e9591129a034d5478f631"
+    },
+    {
+      "audit_id": "AUD-5d6dbc9f43",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-42EDF4",
+      "timestamp": "2026-12-01T09:38:25.780941+00:00",
+      "details": "Uploaded document 'doc_mismatch.txt' for patient PAT-1001, category=CLINICAL_NOTE, match=MISMATCH",
+      "_id": "6b0e9591129a034d5478f634"
+    },
+    {
+      "audit_id": "AUD-c4736754da",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-2787FE",
+      "timestamp": "2026-12-01T09:38:25.789514+00:00",
+      "details": "Uploaded document 'doc_uncertain.txt' for patient PAT-1001, category=LAB_REPORT, match=UNCERTAIN",
+      "_id": "6b0e9591129a034d5478f637"
+    },
+    {
+      "audit_id": "AUD-cbb75b70d9",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:26.703713+00:00",
+      "details": "Registered new patient Deepak Verma (PAT-1001)",
+      "_id": "6b0e9592129a034d5478f63a"
+    },
+    {
+      "audit_id": "AUD-57b8f66c54",
+      "action": "PREVIOUS_CONSULTATION_RECORDED",
+      "resource_type": "previous_consultation",
+      "resource_id": "PCON-20261201-D4993C",
+      "timestamp": "2026-12-01T09:38:26.710524+00:00",
+      "details": "Recorded previous consultation at Fortis Hospital - Dr. S. Sen for PAT-1001",
+      "_id": "6b0e9592129a034d5478f63c"
+    },
+    {
+      "audit_id": "AUD-506d72033b",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-9D970E",
+      "timestamp": "2026-12-01T09:38:26.719023+00:00",
+      "details": "Uploaded document 'lab.txt' for patient PAT-1001, category=LAB_REPORT, match=MATCHED",
+      "_id": "6b0e9592129a034d5478f63f"
+    },
+    {
+      "audit_id": "AUD-76cda744d6",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-45C74A",
+      "timestamp": "2026-12-01T09:38:26.725131+00:00",
+      "details": "Encounter created for Deepak Verma (PAT-1001), emergency=True",
+      "_id": "6b0e9592129a034d5478f641"
+    },
+    {
+      "audit_id": "AUD-f63ecb6475",
+      "action": "SUMMARY_GENERATED",
+      "resource_type": "ai_summary",
+      "resource_id": "SUM-18D218C0",
+      "timestamp": "2026-12-01T09:38:26.732623+00:00",
+      "details": "Generated clinical summary for encounter ENC-20261201-45C74A using mock_clinical_llm_summarizer",
+      "_id": "6b0e9592129a034d5478f642"
+    },
+    {
+      "audit_id": "AUD-d193590a6c",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:27.626277+00:00",
+      "details": "Registered new patient Alok Nath (PAT-1001)",
+      "_id": "6b0e9593129a034d5478f645"
+    },
+    {
+      "audit_id": "AUD-5f28f1f399",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-C233B3",
+      "timestamp": "2026-12-01T09:38:27.632308+00:00",
+      "details": "Encounter created for Alok Nath (PAT-1001), emergency=False",
+      "_id": "6b0e9593129a034d5478f647"
+    },
+    {
+      "audit_id": "AUD-20a2ca273c",
+      "action": "SUMMARY_GENERATED",
+      "resource_type": "ai_summary",
+      "resource_id": "SUM-1C98D06C",
+      "timestamp": "2026-12-01T09:38:27.639201+00:00",
+      "details": "Generated clinical summary for encounter ENC-20261201-C233B3 using mock_clinical_llm_summarizer",
+      "_id": "6b0e9593129a034d5478f648"
+    },
+    {
+      "audit_id": "AUD-d444a6a31b",
+      "action": "PREVIOUS_CONSULTATION_RECORDED",
+      "resource_type": "previous_consultation",
+      "resource_id": "PCON-20261201-F725E4",
+      "timestamp": "2026-12-01T09:38:27.644631+00:00",
+      "details": "Recorded previous consultation at Neighborhood Clinic for PAT-1001",
+      "_id": "6b0e9593129a034d5478f64a"
+    },
+    {
+      "audit_id": "AUD-89ec8fd5a8",
+      "action": "SUMMARY_GENERATED",
+      "resource_type": "ai_summary",
+      "resource_id": "SUM-27C79363",
+      "timestamp": "2026-12-01T09:38:27.657717+00:00",
+      "details": "Generated clinical summary for encounter ENC-20261201-C233B3 using mock_clinical_llm_summarizer",
+      "_id": "6b0e9593129a034d5478f64b"
+    },
+    {
+      "audit_id": "AUD-0baffc22a4",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:28.621661+00:00",
+      "details": "Registered new patient Emergency Patient (PAT-1001)",
+      "_id": "6b0e9594129a034d5478f64e"
+    },
+    {
+      "audit_id": "AUD-f6152abd23",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-7D7434",
+      "timestamp": "2026-12-01T09:38:28.626055+00:00",
+      "details": "Encounter created for Emergency Patient (PAT-1001), emergency=True",
+      "_id": "6b0e9594129a034d5478f650"
+    },
+    {
+      "audit_id": "AUD-3303c2a2c5",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:28.844340+00:00",
+      "details": "Registered new patient Test Patient One (PAT-1001)",
+      "_id": "6b0e9594129a034d5478f653"
+    },
+    {
+      "audit_id": "AUD-4aab9bfca4",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-996D1A",
+      "timestamp": "2026-12-01T09:38:28.852342+00:00",
+      "details": "Encounter created for Test Patient One (PAT-1001), emergency=False",
+      "_id": "6b0e9594129a034d5478f655"
+    },
+    {
+      "audit_id": "AUD-b72ad4df0f",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:28.860607+00:00",
+      "details": "Token 1 issued for Test Patient One (Priority 3)",
+      "_id": "6b0e9594129a034d5478f657"
+    },
+    {
+      "audit_id": "AUD-9b0b7c3e7e",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:29.077079+00:00",
+      "details": "Registered new patient Low Urgency Patient (PAT-1001)",
+      "_id": "6b0e9595129a034d5478f65a"
+    },
+    {
+      "audit_id": "AUD-a44c27b5ae",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-68D434",
+      "timestamp": "2026-12-01T09:38:29.082347+00:00",
+      "details": "Encounter created for Low Urgency Patient (PAT-1001), emergency=False",
+      "_id": "6b0e9595129a034d5478f65c"
+    },
+    {
+      "audit_id": "AUD-2ad071ec92",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:29.088403+00:00",
+      "details": "Token 1 issued for Low Urgency Patient (Priority 5)",
+      "_id": "6b0e9595129a034d5478f65e"
+    },
+    {
+      "audit_id": "AUD-3892d9463f",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1002",
+      "timestamp": "2026-12-01T09:38:29.092911+00:00",
+      "details": "Registered new patient Urgent Patient (PAT-1002)",
+      "_id": "6b0e9595129a034d5478f660"
+    },
+    {
+      "audit_id": "AUD-7adba6da41",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-C48A4E",
+      "timestamp": "2026-12-01T09:38:29.097408+00:00",
+      "details": "Encounter created for Urgent Patient (PAT-1002), emergency=False",
+      "_id": "6b0e9595129a034d5478f662"
+    },
+    {
+      "audit_id": "AUD-388399e2af",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-002",
+      "timestamp": "2026-12-01T09:38:29.105039+00:00",
+      "details": "Token 2 issued for Urgent Patient (Priority 2)",
+      "_id": "6b0e9595129a034d5478f664"
+    },
+    {
+      "audit_id": "AUD-1a7d027c8d",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:29.402878+00:00",
+      "details": "Registered new patient Stable Patient (PAT-1001)",
+      "_id": "6b0e9595129a034d5478f667"
+    },
+    {
+      "audit_id": "AUD-2ac6e1b01d",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-E9FFA5",
+      "timestamp": "2026-12-01T09:38:29.407805+00:00",
+      "details": "Encounter created for Stable Patient (PAT-1001), emergency=False",
+      "_id": "6b0e9595129a034d5478f669"
+    },
+    {
+      "audit_id": "AUD-b4307e796b",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:29.412081+00:00",
+      "details": "Token 1 issued for Stable Patient (Priority 3)",
+      "_id": "6b0e9595129a034d5478f66b"
+    },
+    {
+      "audit_id": "AUD-b8b821ac21",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1002",
+      "timestamp": "2026-12-01T09:38:29.417660+00:00",
+      "details": "Registered new patient Critical Emergency Patient (PAT-1002)",
+      "_id": "6b0e9595129a034d5478f66d"
+    },
+    {
+      "audit_id": "AUD-5b386418a1",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-C27515",
+      "timestamp": "2026-12-01T09:38:29.422030+00:00",
+      "details": "Encounter created for Critical Emergency Patient (PAT-1002), emergency=True",
+      "_id": "6b0e9595129a034d5478f66f"
+    },
+    {
+      "audit_id": "AUD-2b3e408ae3",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-002",
+      "timestamp": "2026-12-01T09:38:29.426533+00:00",
+      "details": "Token 2 issued for Critical Emergency Patient (Priority 1)",
+      "_id": "6b0e9595129a034d5478f671"
+    },
+    {
+      "audit_id": "AUD-d186c7712c",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:29.868989+00:00",
+      "details": "Registered new patient Patient for Override (PAT-1001)",
+      "_id": "6b0e9595129a034d5478f674"
+    },
+    {
+      "audit_id": "AUD-c4bb768b87",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-9BF242",
+      "timestamp": "2026-12-01T09:38:29.873093+00:00",
+      "details": "Encounter created for Patient for Override (PAT-1001), emergency=False",
+      "_id": "6b0e9595129a034d5478f676"
+    },
+    {
+      "audit_id": "AUD-c7ab4ad407",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:29.877487+00:00",
+      "details": "Token 1 issued for Patient for Override (Priority 4)",
+      "_id": "6b0e9595129a034d5478f678"
+    },
+    {
+      "audit_id": "AUD-a1e2e44cbf",
+      "action": "PRIORITY_OVERRIDDEN",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:29.883872+00:00",
+      "details": "Priority adjusted from Level 4 to Level 2. Reason: Patient exhibiting clinical signs of chest pain and acute distress.",
+      "_id": "6b0e9595129a034d5478f67a"
+    },
+    {
+      "audit_id": "AUD-d47eab9f3f",
+      "action": "PATIENT_CALLED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:29.889078+00:00",
+      "details": "Called Token 1 to Room-2",
+      "_id": "6b0e9595129a034d5478f67c"
+    },
+    {
+      "audit_id": "AUD-348d3595a2",
+      "action": "QUEUE_STATUS_IN_CONSULTATION",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:29.940486+00:00",
+      "details": "Transitioned entry Q-20261201-001 to IN_CONSULTATION",
+      "_id": "6b0e9595129a034d5478f67d"
+    },
+    {
+      "audit_id": "AUD-f49c8590c3",
+      "action": "QUEUE_STATUS_COMPLETED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:29.955685+00:00",
+      "details": "Transitioned entry Q-20261201-001 to COMPLETED",
+      "_id": "6b0e9595129a034d5478f67e"
+    },
+    {
+      "audit_id": "AUD-8e8ebfae1e",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:31.308224+00:00",
+      "details": "Registered new patient Mild Cough Patient (PAT-1001)",
+      "_id": "6b0e9597129a034d5478f686"
+    },
+    {
+      "audit_id": "AUD-c7ae358b87",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-708BB4",
+      "timestamp": "2026-12-01T09:38:31.313530+00:00",
+      "details": "Encounter created for Mild Cough Patient (PAT-1001), emergency=False",
+      "_id": "6b0e9597129a034d5478f688"
+    },
+    {
+      "audit_id": "AUD-e23cfd93ad",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:32.434232+00:00",
+      "details": "Registered new patient SOB Hypoxia Patient (PAT-1001)",
+      "_id": "6b0e9598129a034d5478f68f"
+    },
+    {
+      "audit_id": "AUD-739c676db1",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-8FF08A",
+      "timestamp": "2026-12-01T09:38:32.439852+00:00",
+      "details": "Encounter created for SOB Hypoxia Patient (PAT-1001), emergency=True",
+      "_id": "6b0e9598129a034d5478f691"
+    },
+    {
+      "audit_id": "AUD-5682a35759",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:33.975511+00:00",
+      "details": "Registered new patient HBP Crisis Patient (PAT-1001)",
+      "_id": "6b0e9599129a034d5478f69a"
+    },
+    {
+      "audit_id": "AUD-d0ebe2138e",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-B405DB",
+      "timestamp": "2026-12-01T09:38:33.980628+00:00",
+      "details": "Encounter created for HBP Crisis Patient (PAT-1001), emergency=True",
+      "_id": "6b0e9599129a034d5478f69c"
+    },
+    {
+      "audit_id": "AUD-5c545a2585",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:34.835202+00:00",
+      "details": "Registered new patient Routine Patient (PAT-1001)",
+      "_id": "6b0e959a129a034d5478f6a1"
+    },
+    {
+      "audit_id": "AUD-dcbc595751",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-A8D197",
+      "timestamp": "2026-12-01T09:38:34.840571+00:00",
+      "details": "Encounter created for Routine Patient (PAT-1001), emergency=False",
+      "_id": "6b0e959a129a034d5478f6a3"
+    },
+    {
+      "audit_id": "AUD-dcc8abdac9",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:34.845452+00:00",
+      "details": "Token 1 issued for Routine Patient (Priority 5)",
+      "_id": "6b0e959a129a034d5478f6a5"
+    },
+    {
+      "audit_id": "AUD-0eb488006e",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1002",
+      "timestamp": "2026-12-01T09:38:34.851816+00:00",
+      "details": "Registered new patient Urgent Patient (PAT-1002)",
+      "_id": "6b0e959a129a034d5478f6a7"
+    },
+    {
+      "audit_id": "AUD-e5d6e0a4bd",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-E9E7E5",
+      "timestamp": "2026-12-01T09:38:34.856839+00:00",
+      "details": "Encounter created for Urgent Patient (PAT-1002), emergency=False",
+      "_id": "6b0e959a129a034d5478f6a9"
+    },
+    {
+      "audit_id": "AUD-15a6bba7bb",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-002",
+      "timestamp": "2026-12-01T09:38:34.861644+00:00",
+      "details": "Token 2 issued for Urgent Patient (Priority 2)",
+      "_id": "6b0e959a129a034d5478f6ab"
+    },
+    {
+      "audit_id": "AUD-b4e50ceb19",
+      "action": "RAG_QUERY",
+      "resource_type": "rag_query",
+      "resource_id": "RAG-C97B0E85",
+      "user_id": "system",
+      "timestamp": "2026-12-01T09:38:35.151226+00:00",
+      "details": "RAG query for encounter ENC-TEST-RAG: shortness of breath and wheezing",
+      "_id": "6b0e959b129a034d5478f6ae"
+    },
+    {
+      "audit_id": "AUD-c36ceb157d",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:35.579590+00:00",
+      "details": "Registered new patient Ananya Sharma (PAT-1001)",
+      "_id": "6b0e959b129a034d5478f6b1"
+    },
+    {
+      "audit_id": "AUD-9d9193ea3c",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-6609C5",
+      "timestamp": "2026-12-01T09:38:35.585007+00:00",
+      "details": "Encounter created for Ananya Sharma (PAT-1001), emergency=False",
+      "_id": "6b0e959b129a034d5478f6b3"
+    },
+    {
+      "audit_id": "AUD-a62dc3ab83",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:35.589838+00:00",
+      "details": "Token 1 issued for Ananya Sharma (Priority 4)",
+      "_id": "6b0e959b129a034d5478f6b5"
+    },
+    {
+      "audit_id": "AUD-e66170b8b0",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:36.046398+00:00",
+      "details": "Registered new patient Confidential Patient Name (PAT-1001)",
+      "_id": "6b0e959c129a034d5478f6b8"
+    },
+    {
+      "audit_id": "AUD-0ef73b4155",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-4AFBF0",
+      "timestamp": "2026-12-01T09:38:36.053152+00:00",
+      "details": "Encounter created for Confidential Patient Name (PAT-1001), emergency=False",
+      "_id": "6b0e959c129a034d5478f6ba"
+    },
+    {
+      "audit_id": "AUD-f72facbe4c",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:36.058338+00:00",
+      "details": "Token 1 issued for Confidential Patient Name (Priority 3)",
+      "_id": "6b0e959c129a034d5478f6bc"
+    },
+    {
+      "audit_id": "AUD-2215a81918",
+      "action": "PATIENT_CALLED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:36.064273+00:00",
+      "details": "Called Token 1 to OPD Room 2",
+      "_id": "6b0e959c129a034d5478f6be"
+    },
+    {
+      "audit_id": "AUD-140982ab81",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:36.500209+00:00",
+      "details": "Registered new patient Ramesh Kumar (PAT-1001)",
+      "_id": "6b0e959c129a034d5478f6c1"
+    },
+    {
+      "audit_id": "AUD-755ac20b9a",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-FC564F",
+      "timestamp": "2026-12-01T09:38:36.505064+00:00",
+      "details": "Encounter created for Ramesh Kumar (PAT-1001), emergency=False",
+      "_id": "6b0e959c129a034d5478f6c3"
+    },
+    {
+      "audit_id": "AUD-89e5251c51",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:36.510463+00:00",
+      "details": "Token 1 issued for Ramesh Kumar (Priority 3)",
+      "_id": "6b0e959c129a034d5478f6c5"
+    },
+    {
+      "audit_id": "AUD-3e6b3d9e41",
+      "action": "PATIENT_CALLED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:36.520558+00:00",
+      "details": "Called Token 1 to OPD Room 1",
+      "_id": "6b0e959c129a034d5478f6c7"
+    },
+    {
+      "audit_id": "AUD-a3ae508f69",
+      "action": "QUEUE_STATUS_IN_CONSULTATION",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:36.525456+00:00",
+      "details": "Transitioned entry Q-20261201-001 to IN_CONSULTATION",
+      "_id": "6b0e959c129a034d5478f6c8"
+    },
+    {
+      "audit_id": "AUD-880165d875",
+      "action": "QUEUE_STATUS_COMPLETED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:36.530671+00:00",
+      "details": "Transitioned entry Q-20261201-001 to COMPLETED",
+      "_id": "6b0e959c129a034d5478f6c9"
+    },
+    {
+      "audit_id": "AUD-1ae57a0f23",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-DB03D2",
+      "timestamp": "2026-12-01T09:38:36.539732+00:00",
+      "details": "Encounter created for Ramesh Kumar (PAT-1001), emergency=False",
+      "_id": "6b0e959c129a034d5478f6cb"
+    },
+    {
+      "audit_id": "AUD-e031ce41c3",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-002",
+      "timestamp": "2026-12-01T09:38:36.545422+00:00",
+      "details": "Token 2 issued for Ramesh Kumar (Priority 4)",
+      "_id": "6b0e959c129a034d5478f6cd"
+    },
+    {
+      "audit_id": "AUD-22775267a8",
+      "action": "QUEUE_STATUS_CANCELLED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-002",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:36.551637+00:00",
+      "details": "Transitioned entry Q-20261201-002 to CANCELLED",
+      "_id": "6b0e959c129a034d5478f6ce"
+    },
+    {
+      "audit_id": "AUD-b3929ba21e",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:37.018750+00:00",
+      "details": "Registered new patient Priya Nair (PAT-1001)",
+      "_id": "6b0e959d129a034d5478f6d1"
+    },
+    {
+      "audit_id": "AUD-89950b6c5f",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-F079BC",
+      "timestamp": "2026-12-01T09:38:37.023543+00:00",
+      "details": "Encounter created for Priya Nair (PAT-1001), emergency=False",
+      "_id": "6b0e959d129a034d5478f6d3"
+    },
+    {
+      "audit_id": "AUD-6d46b72da7",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:37.028017+00:00",
+      "details": "Token 1 issued for Priya Nair (Priority 2)",
+      "_id": "6b0e959d129a034d5478f6d5"
+    },
+    {
+      "audit_id": "AUD-dac0cf45c1",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:37.468919+00:00",
+      "details": "Registered new patient Suresh Babu (PAT-1001)",
+      "_id": "6b0e959d129a034d5478f6d8"
+    },
+    {
+      "audit_id": "AUD-04292d6417",
+      "action": "DOCUMENT_UPLOADED",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-E03DCD",
+      "timestamp": "2026-12-01T09:38:37.475113+00:00",
+      "details": "Uploaded document 'discharge.txt' for patient PAT-1001, category=DISCHARGE_SUMMARY, match=MATCHED",
+      "_id": "6b0e959d129a034d5478f6db"
+    },
+    {
+      "audit_id": "AUD-8a81c2b516",
+      "action": "DOCUMENT_VERIFIED",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "resource_type": "medical_document",
+      "resource_id": "DOC-20261201-E03DCD",
+      "timestamp": "2026-12-01T09:38:37.505339+00:00",
+      "details": "Document DOC-20261201-E03DCD marked as VERIFIED by Dr. Sarah Rao, MD (Doctor)",
+      "_id": "6b0e959d129a034d5478f6de"
+    },
+    {
+      "audit_id": "AUD-d6dd2a1291",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:37.938977+00:00",
+      "details": "Registered new patient Low Case (PAT-1001)",
+      "_id": "6b0e959d129a034d5478f6e1"
+    },
+    {
+      "audit_id": "AUD-4238573459",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-E7B5B5",
+      "timestamp": "2026-12-01T09:38:37.943562+00:00",
+      "details": "Encounter created for Low Case (PAT-1001), emergency=False",
+      "_id": "6b0e959d129a034d5478f6e3"
+    },
+    {
+      "audit_id": "AUD-a4690f5547",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:37.949015+00:00",
+      "details": "Token 1 issued for Low Case (Priority 5)",
+      "_id": "6b0e959d129a034d5478f6e5"
+    },
+    {
+      "audit_id": "AUD-00ffb93189",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1002",
+      "timestamp": "2026-12-01T09:38:37.954021+00:00",
+      "details": "Registered new patient Med Case (PAT-1002)",
+      "_id": "6b0e959d129a034d5478f6e7"
+    },
+    {
+      "audit_id": "AUD-43562d60ef",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-5083B7",
+      "timestamp": "2026-12-01T09:38:37.958229+00:00",
+      "details": "Encounter created for Med Case (PAT-1002), emergency=False",
+      "_id": "6b0e959d129a034d5478f6e9"
+    },
+    {
+      "audit_id": "AUD-089b5d19c2",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-002",
+      "timestamp": "2026-12-01T09:38:37.962825+00:00",
+      "details": "Token 2 issued for Med Case (Priority 3)",
+      "_id": "6b0e959d129a034d5478f6eb"
+    },
+    {
+      "audit_id": "AUD-be1c770a3f",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1003",
+      "timestamp": "2026-12-01T09:38:37.968343+00:00",
+      "details": "Registered new patient High Case (PAT-1003)",
+      "_id": "6b0e959d129a034d5478f6ed"
+    },
+    {
+      "audit_id": "AUD-c4f57621a3",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-40B3B6",
+      "timestamp": "2026-12-01T09:38:37.972783+00:00",
+      "details": "Encounter created for High Case (PAT-1003), emergency=False",
+      "_id": "6b0e959d129a034d5478f6ef"
+    },
+    {
+      "audit_id": "AUD-6e8d5b5243",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-003",
+      "timestamp": "2026-12-01T09:38:37.977464+00:00",
+      "details": "Token 3 issued for High Case (Priority 2)",
+      "_id": "6b0e959d129a034d5478f6f1"
+    },
+    {
+      "audit_id": "AUD-19fdff3ead",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1004",
+      "timestamp": "2026-12-01T09:38:37.982240+00:00",
+      "details": "Registered new patient Crit Case (PAT-1004)",
+      "_id": "6b0e959d129a034d5478f6f3"
+    },
+    {
+      "audit_id": "AUD-efaee939ee",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-E4306A",
+      "timestamp": "2026-12-01T09:38:37.986812+00:00",
+      "details": "Encounter created for Crit Case (PAT-1004), emergency=True",
+      "_id": "6b0e959d129a034d5478f6f5"
+    },
+    {
+      "audit_id": "AUD-d81f5ef638",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-004",
+      "timestamp": "2026-12-01T09:38:37.991351+00:00",
+      "details": "Token 4 issued for Crit Case (Priority 1)",
+      "_id": "6b0e959d129a034d5478f6f7"
+    },
+    {
+      "audit_id": "AUD-f7ed01e79d",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:38.421430+00:00",
+      "details": "Registered new patient Patient Alpha (PAT-1001)",
+      "_id": "6b0e959e129a034d5478f6fa"
+    },
+    {
+      "audit_id": "AUD-f318bc8954",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-0A9914",
+      "timestamp": "2026-12-01T09:38:38.425530+00:00",
+      "details": "Encounter created for Patient Alpha (PAT-1001), emergency=False",
+      "_id": "6b0e959e129a034d5478f6fc"
+    },
+    {
+      "audit_id": "AUD-7544c2d1b4",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "timestamp": "2026-12-01T09:38:38.430211+00:00",
+      "details": "Token 1 issued for Patient Alpha (Priority 2)",
+      "_id": "6b0e959e129a034d5478f6fe"
+    },
+    {
+      "audit_id": "AUD-cd0bdba812",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1002",
+      "timestamp": "2026-12-01T09:38:38.435379+00:00",
+      "details": "Registered new patient Patient Beta (PAT-1002)",
+      "_id": "6b0e959e129a034d5478f700"
+    },
+    {
+      "audit_id": "AUD-aaba938eab",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-DFB58E",
+      "timestamp": "2026-12-01T09:38:38.440084+00:00",
+      "details": "Encounter created for Patient Beta (PAT-1002), emergency=False",
+      "_id": "6b0e959e129a034d5478f702"
+    },
+    {
+      "audit_id": "AUD-ebc351a4e9",
+      "action": "QUEUE_ENQUEUED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-002",
+      "timestamp": "2026-12-01T09:38:38.445338+00:00",
+      "details": "Token 2 issued for Patient Beta (Priority 5)",
+      "_id": "6b0e959e129a034d5478f704"
+    },
+    {
+      "audit_id": "AUD-4a9b54c893",
+      "action": "PATIENT_CALLED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:38.455677+00:00",
+      "details": "Called Token 1 to OPD Room 1",
+      "_id": "6b0e959e129a034d5478f706"
+    },
+    {
+      "audit_id": "AUD-8282776ec1",
+      "action": "QUEUE_STATUS_IN_CONSULTATION",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:38.460343+00:00",
+      "details": "Transitioned entry Q-20261201-001 to IN_CONSULTATION",
+      "_id": "6b0e959e129a034d5478f707"
+    },
+    {
+      "audit_id": "AUD-3354348d2e",
+      "action": "QUEUE_STATUS_COMPLETED",
+      "resource_type": "queue_entry",
+      "resource_id": "Q-20261201-001",
+      "user_id": "Dr. Sarah Rao, MD (Doctor)",
+      "timestamp": "2026-12-01T09:38:38.465506+00:00",
+      "details": "Transitioned entry Q-20261201-001 to COMPLETED",
+      "_id": "6b0e959e129a034d5478f708"
+    },
+    {
+      "audit_id": "AUD-e9e8d445f5",
+      "action": "PATIENT_REGISTERED",
+      "resource_type": "patient",
+      "resource_id": "PAT-1001",
+      "timestamp": "2026-12-01T09:38:39.263338+00:00",
+      "details": "Registered new patient Meena Kumari (PAT-1001)",
+      "_id": "6b0e959f129a034d5478f70d"
+    },
+    {
+      "audit_id": "AUD-7eff4ef42d",
+      "action": "ENCOUNTER_CREATED",
+      "resource_type": "encounter",
+      "resource_id": "ENC-20261201-E063C1",
+      "timestamp": "2026-12-01T09:38:39.277342+00:00",
+      "details": "Encounter created for Meena Kumari (PAT-1001), emergency=False",
+      "_id": "6b0e959f129a034d5478f70f"
+    },
+    {
+      "audit_id": "AUD-c45994bbe0",
+      "action": "CONSULTATION_COMPLETED",
+      "resource_type": "consultation",
+      "resource_id": "CON-F0E79A85",
+      "user_id": "Dr. Attending",
+      "timestamp": "2026-12-01T09:38:39.289321+00:00",
+      "details": "Completed consultation CON-F0E79A85 for PAT-1001. Dx: Acute Bronchitis",
+      "_id": "6b0e959f129a034d5478f711"
+    }
+  ],
+  "queue_config": [
+    {
+      "config_id": "GLOBAL_QUEUE_CONFIG",
+      "active_policy": "ROUND_ROBIN",
+      "starvation_threshold_minutes": 45,
+      "priority_weight": 1.0,
+      "wait_weight": 0.5,
+      "updated_at": "2026-12-01T09:38:34.912479+00:00",
+      "_id": "6b0e957e129a034d5478f58d"
+    }
+  ],
+  "rag_queries": [
+    {
+      "query_id": "RAG-C97B0E85",
+      "encounter_id": "ENC-TEST-RAG",
+      "query_text": "shortness of breath and wheezing",
+      "results_count": 7,
+      "guideline_ids": [
+        "GL-RESP-001",
+        "GL-SEPSIS-001",
+        "GL-PAIN-001",
+        "GL-CHEST-001",
+        "GL-HYPOGLYCEMIA-001",
+        "GL-TRIAGE-001",
+        "GL-VITALS-001"
+      ],
+      "requested_by": "system",
+      "timestamp": "2026-12-01T09:38:35.151125+00:00",
+      "_id": "6b0e959b129a034d5478f6ad"
+    }
+  ]
+}

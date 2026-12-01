@@ -1,6 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import api from '../services/api';
 import { sortQueue, filterQueue } from '../utils/queueUtils';
 import { calculateWaitingTime } from '../utils/timeUtils';
 import { SeverityBadge, PriorityScoreBadge, PatientTypeBadge } from '../components/common/Badge';
@@ -29,6 +30,28 @@ export default function PriorityQueue() {
   const [severityFilter, setSeverityFilter] = useState('ALL');
   const [patientTypeFilter, setPatientTypeFilter] = useState('ALL');
   const [sortBy, setSortBy] = useState('priority'); // 'priority' | 'waitingTime' | 'fcfs'
+  const [backendPolicy, setBackendPolicy] = useState('DYNAMIC_HYBRID');
+  const [policySaving, setPolicySaving] = useState(false);
+
+  useEffect(() => {
+    api.getQueueConfig()
+      .then((cfg) => {
+        if (cfg?.active_policy) setBackendPolicy(cfg.active_policy);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handlePolicyChange = async (newPolicy) => {
+    setBackendPolicy(newPolicy);
+    setPolicySaving(true);
+    try {
+      await api.setQueueConfig({ active_policy: newPolicy });
+    } catch (_) {
+      // Fallback gracefully if offline
+    } finally {
+      setPolicySaving(false);
+    }
+  };
 
   // Filtered & Sorted Active Queue
   const processedQueue = useMemo(() => {
@@ -98,6 +121,7 @@ export default function PriorityQueue() {
               className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 focus:outline-hidden focus:border-blue-500 bg-white"
             >
               <option value="ALL">All Severities</option>
+              <option value="CRITICAL">CRITICAL Severity Only</option>
               <option value="HIGH">HIGH Severity Only</option>
               <option value="MEDIUM">MEDIUM Severity Only</option>
               <option value="LOW">LOW Severity Only</option>
@@ -125,18 +149,28 @@ export default function PriorityQueue() {
               onChange={(e) => setSortBy(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 focus:outline-hidden focus:border-blue-500 bg-white"
             >
-              <option value="priority">Sort: Highest Priority Score</option>
-              <option value="waitingTime">Sort: Longest Waiting Time</option>
-              <option value="fcfs">Sort: Arrival Order (FCFS)</option>
+              <option value="priority">Sort: Clinical Priority (Critical → High → Medium → Low)</option>
             </select>
           </div>
         </div>
 
-        {/* Active Filters summary */}
-        <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-400">
+        {/* Active Filters summary + Backend Queue Scheduling Policy */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs text-slate-500">
           <span>
             Showing <strong>{processedQueue.length}</strong> of {queue.length} waiting patients
           </span>
+          <div className="flex items-center gap-2">
+            <span className="font-semibold text-slate-600">Scheduling Policy:</span>
+            <select
+              value={backendPolicy}
+              disabled={policySaving}
+              onChange={(e) => handlePolicyChange(e.target.value)}
+              className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-hidden focus:border-blue-500"
+            >
+              <option value="DYNAMIC_HYBRID">Clinical Priority + Aging Safeguard</option>
+              <option value="CONVENTIONAL_PRIORITY">Strict Clinical Priority (Critical → Low)</option>
+            </select>
+          </div>
           {(search || severityFilter !== 'ALL' || patientTypeFilter !== 'ALL' || sortBy !== 'priority') && (
             <button
               onClick={() => {

@@ -11,6 +11,8 @@ from app.database.mongodb import (
     get_encounters_col,
     get_audit_events_col,
     get_medical_documents_col,
+    get_medical_history_col,
+    persist_local_store,
 )
 from app.schemas.patient_encounter import (
     PatientCreate,
@@ -93,6 +95,48 @@ def register_or_match_patient(payload: PatientCreate) -> Tuple[PatientResponse, 
     }
     col.insert_one(doc)
 
+    # Persist initial diseases, allergies, and medical history into medical_history
+    hist_col = get_medical_history_col()
+    for dis in (payload.existing_diseases or []):
+        d_clean = str(dis).strip()
+        if d_clean and d_clean.lower() != "none":
+            if not hist_col.find_one({"patient_code": assigned_code, "condition_name": d_clean}):
+                hist_col.insert_one({
+                    "history_id": f"HIST-{uuid.uuid4().hex[:8].upper()}",
+                    "patient_code": assigned_code,
+                    "condition_name": d_clean,
+                    "record_type": "CONDITION",
+                    "status": "ACTIVE",
+                    "source_type": "PATIENT_REGISTRATION",
+                    "verification_status": "VERIFIED",
+                    "created_at": now_iso,
+                })
+    for alg in (payload.allergies or []):
+        a_clean = str(alg).strip()
+        if a_clean and a_clean.lower() != "none":
+            if not hist_col.find_one({"patient_code": assigned_code, "allergen": a_clean}):
+                hist_col.insert_one({
+                    "history_id": f"HIST-{uuid.uuid4().hex[:8].upper()}",
+                    "patient_code": assigned_code,
+                    "allergen": a_clean,
+                    "record_type": "ALLERGY",
+                    "status": "ACTIVE",
+                    "source_type": "PATIENT_REGISTRATION",
+                    "verification_status": "VERIFIED",
+                    "created_at": now_iso,
+                })
+    if payload.medical_history and payload.medical_history.strip():
+        hist_col.insert_one({
+            "history_id": f"HIST-{uuid.uuid4().hex[:8].upper()}",
+            "patient_code": assigned_code,
+            "condition_name": payload.medical_history.strip(),
+            "record_type": "CONDITION",
+            "status": "ACTIVE",
+            "source_type": "PATIENT_REGISTRATION",
+            "verification_status": "VERIFIED",
+            "created_at": now_iso,
+        })
+
     # Audit event
     get_audit_events_col().insert_one({
         "audit_id": f"AUD-{uuid.uuid4().hex[:10]}",
@@ -102,6 +146,7 @@ def register_or_match_patient(payload: PatientCreate) -> Tuple[PatientResponse, 
         "timestamp": now_iso,
         "details": f"Registered new patient {payload.full_name} ({assigned_code})",
     })
+    persist_local_store()
 
     resp = PatientResponse(
         patient_code=assigned_code,

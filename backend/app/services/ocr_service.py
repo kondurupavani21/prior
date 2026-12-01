@@ -114,16 +114,10 @@ def extract_clinical_text(file_path: str, filename: str) -> Tuple[str, str, Dict
         except Exception:
             pass
 
-    # 4. Graceful contextual preview if document is a synthetic/binary test file without text stream
+    # 4. Never fabricate fake clinical text if extraction returned nothing
     if not extracted_text:
-        extracted_text = (
-            f"CLINICAL CONSULTATION DOCUMENT\n"
-            f"Source Filename: {filename}\n"
-            f"Document Date: 2026-10-15\n"
-            f"Facility: Outpatient Consultation Center\n"
-            f"Clinical Note: Extracted from binary record {filename}.\n"
-        )
-        engine_name = "Default-Clinical-Structure-Fallback"
+        extracted_text = ""
+        engine_name = "No-Extractable-Text-Detected"
 
     return extracted_text, engine_name, metadata
 
@@ -301,14 +295,78 @@ def parse_clinical_entities(raw_text: str) -> Tuple[List[ExtractedFieldItem], Li
                 confidence=0.92,
             ))
 
-    # 9. Imaging Findings
-    img_match = re.search(r"(?:X-?Ray|CXR|Chest X-?Ray|Ultrasound|USG|CT Scan|MRI)[:\s]+([^\n\r\.]+)", raw_text, re.IGNORECASE)
+    # 9. Radiology & Imaging Findings
+    exam_match = re.search(r"(?:Examination|Exam|Modality|Study)[:\s]+([^\n\r]+)", raw_text, re.IGNORECASE)
+    if exam_match:
+        fields.append(ExtractedFieldItem(
+            field_name="examination_type",
+            extracted_value=exam_match.group(1).strip()[:120],
+            confidence=0.88,
+            status="UNVERIFIED",
+        ))
+
+    img_match = re.search(r"(?:Findings|X-?Ray|CXR|Chest X-?Ray|Ultrasound|USG|CT Scan|MRI)[:\s]+([^\n\r\.]+)", raw_text, re.IGNORECASE)
     if img_match:
         findings = img_match.group(0).strip()
         fields.append(ExtractedFieldItem(
             field_name="imaging_finding",
-            extracted_value=findings[:150],
+            extracted_value=findings[:200],
             confidence=0.85,
+            status="UNVERIFIED",
+        ))
+
+    imp_match = re.search(r"(?:Impression|Conclusion)[:\s]+([^\n\r]+)", raw_text, re.IGNORECASE)
+    if imp_match:
+        fields.append(ExtractedFieldItem(
+            field_name="impression",
+            extracted_value=imp_match.group(1).strip()[:200],
+            confidence=0.87,
+            status="UNVERIFIED",
+        ))
+
+    # 10. Discharge Summary Fields (Admission/Discharge Dates, Diagnosis, Treatment, Follow-up)
+    adm_match = re.search(r"(?:Admission Date|Admitted On|DOA)[:\s]+(\d{4}-\d{2}-\d{2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})", raw_text, re.IGNORECASE)
+    if adm_match:
+        fields.append(ExtractedFieldItem(
+            field_name="admission_date",
+            extracted_value=adm_match.group(1).strip(),
+            confidence=0.91,
+            status="UNVERIFIED",
+        ))
+
+    dis_match = re.search(r"(?:Discharge Date|Discharged On|DOD)[:\s]+(\d{4}-\d{2}-\d{2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})", raw_text, re.IGNORECASE)
+    if dis_match:
+        fields.append(ExtractedFieldItem(
+            field_name="discharge_date",
+            extracted_value=dis_match.group(1).strip(),
+            confidence=0.91,
+            status="UNVERIFIED",
+        ))
+
+    dx_match = re.search(r"(?:Final Diagnosis|Primary Diagnosis|Diagnosis)[:\s]+([^\n\r]+)", raw_text, re.IGNORECASE)
+    if dx_match:
+        fields.append(ExtractedFieldItem(
+            field_name="diagnosis",
+            extracted_value=dx_match.group(1).strip()[:180],
+            confidence=0.86,
+            status="UNVERIFIED",
+        ))
+
+    tx_match = re.search(r"(?:Treatment Given|Hospital Course|Treatment|Procedure)[:\s]+([^\n\r]+)", raw_text, re.IGNORECASE)
+    if tx_match:
+        fields.append(ExtractedFieldItem(
+            field_name="treatment",
+            extracted_value=tx_match.group(1).strip()[:200],
+            confidence=0.82,
+            status="UNVERIFIED",
+        ))
+
+    fu_match = re.search(r"(?:Follow-?up(?: Instructions)?|Review After|Advice)[:\s]+([^\n\r]+)", raw_text, re.IGNORECASE)
+    if fu_match:
+        fields.append(ExtractedFieldItem(
+            field_name="follow_up_instructions",
+            extracted_value=fu_match.group(1).strip()[:200],
+            confidence=0.84,
             status="UNVERIFIED",
         ))
 

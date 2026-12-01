@@ -10,11 +10,15 @@ import {
   ClipboardList,
   UserCircle,
   LogOut,
-  Activity,
   HeartPulse,
   ChevronRight,
   ShieldCheck,
   X,
+  Tv,
+  Search,
+  FileSearch,
+  Cpu,
+  FileCheck2,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -29,19 +33,44 @@ const NAV_ITEMS = [
     icon: UserPlus,
   },
   {
+    name: 'Patient Medical History',
+    path: '/patients/history',
+    icon: History,
+  },
+  {
     name: 'Priority Queue',
     path: '/priority-queue',
     icon: ListOrdered,
   },
   {
-    name: 'Patient History',
-    path: '/patients/history',
-    icon: History,
-  },
-  {
     name: 'Doctor Dashboard',
     path: '/doctor',
     icon: Stethoscope,
+  },
+  {
+    name: 'OCR Medical Report Viewer',
+    path: '/ocr-review',
+    icon: FileSearch,
+  },
+  {
+    name: 'Consultation History & Audit',
+    path: '/consultation-history',
+    icon: FileCheck2,
+  },
+  {
+    name: 'Track My Queue',
+    path: '/track-queue',
+    icon: Search,
+  },
+  {
+    name: 'AI Model Performance',
+    path: '/ai-performance',
+    icon: Cpu,
+  },
+  {
+    name: 'Public Waiting Room',
+    path: '/waiting-room',
+    icon: Tv,
   },
   {
     name: 'Consultation',

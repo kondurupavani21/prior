@@ -30,8 +30,8 @@ class QueueConfigPayload(BaseModel):
     """Configuration payload for switching active queue policy and starvation limits."""
     active_policy: str = Field(
         default="DYNAMIC_HYBRID",
-        pattern="^(FCFS|CONVENTIONAL_PRIORITY|DYNAMIC_HYBRID)$",
-        description="Queue scheduling policy: FCFS, CONVENTIONAL_PRIORITY, or DYNAMIC_HYBRID",
+        pattern="^(FCFS|CONVENTIONAL_PRIORITY|DYNAMIC_HYBRID|SJF|ROUND_ROBIN)$",
+        description="Queue scheduling policy: FCFS, CONVENTIONAL_PRIORITY, DYNAMIC_HYBRID, SJF, or ROUND_ROBIN",
     )
     starvation_threshold_minutes: int = Field(default=45, ge=10, le=240, description="Waiting time threshold where aging boost begins")
     priority_weight: float = Field(default=1.0, ge=0.1, le=5.0)

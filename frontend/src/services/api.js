@@ -62,6 +62,10 @@ export const api = {
         contact: patientData.phoneNumber || patientData.contact,
         emergency_contact: patientData.emergencyContact || null,
         blood_group: patientData.bloodGroup || null,
+        address: patientData.address || null,
+        existing_diseases: patientData.existing_diseases || [],
+        allergies: patientData.allergies || [],
+        medical_history: patientData.medical_history || null,
         preferred_language: patientData.preferredLanguage || 'English',
         accessibility_needs: patientData.accessibilityNeeds || null,
       }),
@@ -130,6 +134,17 @@ export const api = {
     });
   },
 
+  async cancelQueueEntry(entryId) {
+    return request(`/queue/${encodeURIComponent(entryId)}/cancel`, {
+      method: 'POST',
+    });
+  },
+
+  async getDailyStats(date = null) {
+    const query = date ? `?date=${encodeURIComponent(date)}` : '';
+    return request(`/stats/daily${query}`);
+  },
+
   async overridePriority(entryId, newPriority, overrideReason, clinicalRationale = '') {
     return request(`/queue/${encodeURIComponent(entryId)}/override`, {
       method: 'POST',
@@ -194,6 +209,10 @@ export const api = {
 
   async getDocumentExtraction(documentId) {
     return request(`/documents/${encodeURIComponent(documentId)}/extraction`);
+  },
+
+  getDocumentFileUrl(documentId) {
+    return `${API_BASE}/documents/${encodeURIComponent(documentId)}/file`;
   },
 
   async reprocessDocument(documentId, ocrMode = 'AUTO') {
@@ -311,8 +330,66 @@ export const api = {
     return request('/announcements/board');
   },
 
+  async getPublicWaitingRoomBoard() {
+    return request('/announcements/public-board');
+  },
+
   async getLatestAnnouncement() {
     return request('/announcements/latest');
+  },
+
+  // Patient Self-Service Dashboard
+  async getPatientQueueStatus(patientCode, tokenNumber = null) {
+    const params = new URLSearchParams({ patient_code: patientCode });
+    if (tokenNumber) params.append('token_number', tokenNumber);
+    return request(`/patient-dashboard/queue-status?${params.toString()}`);
+  },
+
+  async verifyPatientPortal(patientCode, contactLast4 = null) {
+    const params = new URLSearchParams({ patient_code: patientCode });
+    if (contactLast4) params.append('contact', contactLast4);
+    return request(`/patient-dashboard/verify?${params.toString()}`);
+  },
+
+  // RAG Clinical Guidelines
+  async searchGuidelines(query, category = null, maxResults = 5) {
+    return request('/rag/search', {
+      method: 'POST',
+      body: JSON.stringify({ query, category, max_results: maxResults }),
+    });
+  },
+
+  async getTriageReferences(encounterId, chiefComplaint, symptoms = [], vitalsSummary = null) {
+    return request('/rag/triage-references', {
+      method: 'POST',
+      body: JSON.stringify({
+        encounter_id: encounterId,
+        chief_complaint: chiefComplaint,
+        symptoms,
+        vitals_summary: vitalsSummary,
+      }),
+    });
+  },
+
+  async listAllGuidelines() {
+    return request('/rag/guidelines');
+  },
+
+  // Consultations & Audit Trail
+  async recordConsultation(payload) {
+    return request('/consultations', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async getConsultations(date = null) {
+    const query = date ? `?date=${encodeURIComponent(date)}` : '';
+    return request(`/consultations${query}`);
+  },
+
+  async getConsultationAudit(limit = 100) {
+    return request(`/consultations/audit?limit=${limit}`);
   },
 };
 

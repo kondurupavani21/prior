@@ -22,6 +22,8 @@ from app.routers import (
     simulation_router,
     announcements_router,
     previous_consultations_router,
+    rag_router,
+    patient_dashboard_router,
 )
 from app.database.mongodb import init_mongodb_indexes
 
@@ -93,6 +95,8 @@ app.include_router(summaries_router, prefix=settings.API_V1_STR)
 app.include_router(simulation_router, prefix=settings.API_V1_STR)
 app.include_router(announcements_router, prefix=settings.API_V1_STR)
 app.include_router(previous_consultations_router, prefix=settings.API_V1_STR)
+app.include_router(rag_router, prefix=settings.API_V1_STR)
+app.include_router(patient_dashboard_router, prefix=settings.API_V1_STR)
 
 
 

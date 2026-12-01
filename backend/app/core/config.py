@@ -33,11 +33,12 @@ class Settings(BaseSettings):
         "http://127.0.0.1:4173",
     ]
 
-    # Database Configuration (MongoDB Primary)
-    DATABASE_URL: str = "sqlite:///./medqueue.db"  # Retained for backwards compatibility
-    MONGODB_URL: str = "mongodb://localhost:27017"
+    # Database Configuration (MongoDB Atlas Primary)
+    DATABASE_URL: str = "sqlite:///./medqueue.db"  # Retained for backwards compatibility (legacy consultations/stats)
+    MONGODB_URI: str = "mongodb://localhost:27017"  # Atlas: mongodb+srv://user:pass@cluster.mongodb.net/medqueue_ai
+    MONGODB_URL: str = ""  # DEPRECATED: Use MONGODB_URI instead
     MONGODB_DB_NAME: str = "medqueue_ai"
-    USE_MONGOMOCK: bool = False  # Set to True or auto-fallback if local mongod is not running
+    USE_MONGOMOCK: bool = False  # Set to True or auto-fallback if Atlas/local mongod is not running
 
     # Security & Tokens
     SECRET_KEY: str = "medqueue-dev-secret-key-1234567890-secure"
@@ -55,6 +56,19 @@ class Settings(BaseSettings):
     OPENAI_MODEL: str = "gpt-4o-mini"
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "llama3"
+
+    # RAG Clinical Guidelines Configuration
+    RAG_ENABLED: bool = True
+    RAG_GUIDELINES_DIR: str = "data/clinical_guidelines"
+
+    @property
+    def effective_mongodb_url(self) -> str:
+        """Return the effective MongoDB connection URI, preferring MONGODB_URI over deprecated MONGODB_URL."""
+        if self.MONGODB_URI and self.MONGODB_URI != "mongodb://localhost:27017":
+            return self.MONGODB_URI
+        if self.MONGODB_URL:
+            return self.MONGODB_URL
+        return self.MONGODB_URI
 
     model_config = SettingsConfigDict(
         env_file=str(ENV_FILE_PATH),

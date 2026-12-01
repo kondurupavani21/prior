@@ -21,6 +21,7 @@ export function AppProvider({ children }) {
   const [patients, setPatients] = useState([]);
   const [queue, setQueue] = useState([]);
   const [consultations, setConsultations] = useState([]);
+  const [backendDailyStats, setBackendDailyStats] = useState(null);
   const [toasts, setToasts] = useState([]);
   const [timeTick, setTimeTick] = useState(0); // Forces re-render for live waiting times
 
@@ -36,40 +37,59 @@ export function AppProvider({ children }) {
     setConsultations(getConsultations());
   }, []);
 
-  // Synchronize with MongoDB Backend Queue so Doctor Queue and Waiting Room Display match
+  // Synchronize with MongoDB Backend Queue & Stats so Doctor Queue, Dashboard, and Waiting Room match
   const syncBackendQueue = useCallback(async () => {
     try {
-      const backendItems = await api.getQueue();
-      if (Array.isArray(backendItems) && backendItems.length > 0) {
-        const localQ = getQueue();
-        let changed = false;
-        const mergedQ = [...localQ];
+      const [backendItems, statsResp] = await Promise.all([
+        api.getQueue(),
+        api.getDailyStats().catch(() => null),
+      ]);
+      if (statsResp) {
+        setBackendDailyStats(statsResp);
+      }
 
+      if (Array.isArray(backendItems)) {
+        const localQ = getQueue();
+        const activeBackendIds = new Set(backendItems.map((b) => b.entry_id));
+        const activeBackendPatientCodes = new Set(backendItems.map((b) => b.patient_code));
+
+        // 1. Remove any local queue item whose backendEntryId was completed/cancelled on backend
+        let changed = false;
+        const mergedQ = localQ.filter((l) => {
+          const st = String(l.status || '').toUpperCase();
+          if (st === 'COMPLETED' || st === 'CANCELLED') {
+            changed = true;
+            return false;
+          }
+          if (l.backendEntryId && !activeBackendIds.has(l.backendEntryId)) {
+            changed = true;
+            return false;
+          }
+          return true;
+        });
+
+        // 2. Merge active backend entries
         backendItems.forEach((bItem) => {
-          if (bItem.queue_status === 'WAITING' || bItem.queue_status === 'CALLED') {
+          if (['WAITING', 'CALLED', 'IN_CONSULTATION'].includes(bItem.queue_status)) {
             const matchIndex = mergedQ.findIndex(
               (l) => l.patientId === bItem.patient_code || l.backendEntryId === bItem.entry_id
             );
             if (matchIndex === -1) {
-              // Derive severity and score from backend priority tier (1-5).
-              // Backend triage_service uses HIGH/MEDIUM/LOW — CRITICAL is not a valid backend tier.
-              // Priority 1=Critical/Immediate, 2=Emergent, 3=Urgent, 4=Less Urgent, 5=Non-Urgent
               const prio = bItem.recommended_priority || 3;
               let derivedSeverity, derivedScore;
               if (bItem.is_emergency || prio === 1) {
-                derivedSeverity = 'HIGH'; // 'CRITICAL' is not a backend tier; HIGH is the max
-                derivedScore = 85;
+                derivedSeverity = 'CRITICAL';
+                derivedScore = 92;
               } else if (prio === 2) {
                 derivedSeverity = 'HIGH';
-                derivedScore = 72;
+                derivedScore = 76;
               } else if (prio === 3) {
                 derivedSeverity = 'MEDIUM';
-                derivedScore = 45;
+                derivedScore = 48;
               } else {
                 derivedSeverity = 'LOW';
                 derivedScore = 25;
               }
-              // Add missing backend entry to local state
               mergedQ.push({
                 patientId: bItem.patient_code,
                 backendEntryId: bItem.entry_id,
@@ -83,15 +103,20 @@ export function AppProvider({ children }) {
                 queueEntryTime: bItem.arrival_time || new Date().toISOString(),
                 registrationDate: getTodayDateString(),
                 registrationTime: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-                status: bItem.queue_status === 'CALLED' ? 'Called' : 'Waiting',
+                status: bItem.queue_status === 'CALLED'
+                  ? 'CALLED'
+                  : bItem.queue_status === 'IN_CONSULTATION'
+                  ? 'In Consultation'
+                  : 'Waiting',
                 skippedCount: 0,
               });
               changed = true;
             } else {
-              // Ensure backendEntryId and tokenNumber are attached
-              if (!mergedQ[matchIndex].backendEntryId || !mergedQ[matchIndex].tokenNumber) {
+              // Ensure backendEntryId, tokenNumber, and status stay synchronized
+              const existing = mergedQ[matchIndex];
+              if (!existing.backendEntryId || !existing.tokenNumber) {
                 mergedQ[matchIndex] = {
-                  ...mergedQ[matchIndex],
+                  ...existing,
                   backendEntryId: bItem.entry_id,
                   tokenNumber: bItem.token_number,
                 };
@@ -202,17 +227,18 @@ export function AppProvider({ children }) {
     const consultedCount = todayConsultations.length;
 
     return {
-      total: totalCount,
-      waiting: waitingCount,
-      emergency: emergencyCount,
-      consulted: consultedCount,
+      total: backendDailyStats?.total_patients_today ?? totalCount,
+      waiting: backendDailyStats?.waiting_count ?? waitingCount,
+      emergency: backendDailyStats?.emergency_count ?? emergencyCount,
+      consulted: backendDailyStats?.consulted_today_count ?? consultedCount,
+      averageWaitMins: backendDailyStats?.average_wait_mins ?? (waitingCount > 0 ? Math.min(60, Math.max(5, waitingCount * 10)) : 0),
       dateString: todayDateString,
       displayDate: formattedTodayDate,
     };
-  }, [patients, queue, consultations, todayDateString, formattedTodayDate]);
+  }, [patients, queue, consultations, backendDailyStats, todayDateString, formattedTodayDate]);
 
-  // Register or Add Visit for Patient
-  const registerPatientRecord = useCallback((patientData, triageResult) => {
+  // Register or Add Visit for Patient (Persists synchronously to MongoDB backend before confirming)
+  const registerPatientRecord = useCallback(async (patientData, triageResult) => {
     const registrationTimestamp = new Date().toISOString();
     const registrationDate = getTodayDateString();
     const registrationTime = new Date().toLocaleTimeString('en-US', {
@@ -283,98 +309,82 @@ export function AppProvider({ children }) {
       visits: [...(patientData.visits || []), visitRecord],
     };
 
-    // Save/Update patient in storage
-    saveOrUpdatePatient(fullPatient);
+    // Save/Update patient & queue in backend MongoDB first so canonical patient_code matches Track My Queue
+    let canonicalCode = fullPatient.patientId;
+    let backendEntryId = null;
+    let tokenNumber = null;
+    let encounterId = null;
+    let backendSynced = false;
 
-    // Add to active queue item
-    const queueItem = {
-      patientId: fullPatient.patientId,
-      patientName: fullPatient.patientName,
-      age: fullPatient.age,
-      gender: fullPatient.gender,
-      phoneNumber: fullPatient.phoneNumber,
-      patientType: fullPatient.patientType,
-      symptoms: fullPatient.symptoms,
-      temperature: fullPatient.temperature,
-      heartRate: fullPatient.heartRate,
-      bloodPressure: fullPatient.bloodPressure,
-      spo2: fullPatient.spo2,
-      sugarLevel: fullPatient.sugarLevel,
-      priorityScore: visitRecord.priorityScore,
-      severity: effectiveSeverity,
-      emergencyRisk: isEmergency,
-      escalationReasons: screening.reasons,
-      queueEntryTime: registrationTimestamp,
-      registrationDate,
-      registrationTime,
-      status: isEmergency ? 'Escalated Emergency' : 'Waiting',
-      skippedCount: 0,
+    try {
+      const regResp = await api.registerPatient({
+        patientId: fullPatient.patientId,
+        full_name: fullPatient.patientName,
+        age: fullPatient.age,
+        gender: fullPatient.gender,
+        contact: fullPatient.phoneNumber,
+        address: fullPatient.address || null,
+        existing_diseases: fullPatient.previousDiseases || [],
+        medical_history: fullPatient.customHistory || null,
+      });
+      canonicalCode = regResp?.patient_code || fullPatient.patientId;
+
+      const encResp = await api.createEncounter({
+        patient_code: canonicalCode,
+        department: fullPatient.department || 'General Medicine',
+        visit_type: fullPatient.patientType === 'Existing Patient' ? 'RETURNING' : 'NEW',
+        chief_complaint: (fullPatient.symptoms && fullPatient.symptoms.length > 0)
+          ? fullPatient.symptoms.join(', ')
+          : 'Outpatient Clinical Intake',
+        symptoms: fullPatient.symptoms || [],
+        vitals: {
+          temperature: fullPatient.temperature ? Number(fullPatient.temperature) : null,
+          heart_rate: fullPatient.heartRate ? Number(fullPatient.heartRate) : null,
+          systolic_bp: sbp,
+          diastolic_bp: dbp,
+          spo2: fullPatient.spo2 ? Number(fullPatient.spo2) : null,
+          blood_sugar: fullPatient.sugarLevel ? Number(fullPatient.sugarLevel) : null,
+        },
+      });
+      encounterId = encResp?.encounter_id || null;
+
+      if (encounterId) {
+        const initialPriority = isEmergency || effectiveSeverity === 'CRITICAL'
+          ? 1
+          : (effectiveSeverity === 'HIGH' ? 2 : (effectiveSeverity === 'MEDIUM' ? 3 : 4));
+        const qResp = await api.enqueuePatient({
+          patient_code: canonicalCode,
+          encounter_id: encounterId,
+          department: fullPatient.department || 'General Medicine',
+          initial_priority: initialPriority,
+        });
+        backendEntryId = qResp?.entry_id || null;
+        tokenNumber = qResp?.token_number || null;
+      }
+      backendSynced = true;
+    } catch (err) {
+      console.warn('Backend registration warning (local fallback saved):', err.message);
+    }
+
+    const syncedPatient = {
+      ...fullPatient,
+      patientId: canonicalCode,
+      backendSynced,
+      latestEncounterId: encounterId,
+    };
+    const syncedQueueItem = {
+      ...queueItem,
+      patientId: canonicalCode,
+      backendEntryId,
+      tokenNumber,
+      encounterId,
     };
 
-    addToQueue(queueItem);
+    saveOrUpdatePatient(syncedPatient);
+    addToQueue(syncedQueueItem);
     refreshFromStorage();
 
-    // Asynchronously synchronize with MongoDB FastAPI Backend
-    api.registerPatient({
-      full_name: fullPatient.patientName,
-      age: fullPatient.age,
-      gender: fullPatient.gender,
-      contact: fullPatient.phoneNumber,
-    })
-      .then((regResp) => {
-        const patientCode = regResp.patient_code || fullPatient.patientId;
-        return api.createEncounter({
-          patient_code: patientCode,
-          department: 'General Medicine',
-          visit_type: fullPatient.patientType === 'Existing Patient' ? 'RETURNING' : 'NEW',
-          chief_complaint: (fullPatient.symptoms && fullPatient.symptoms.length > 0)
-            ? fullPatient.symptoms.join(', ')
-            : 'Outpatient Clinical Intake',
-          symptoms: fullPatient.symptoms || [],
-          vitals: {
-            temperature: fullPatient.temperature ? Number(fullPatient.temperature) : null,
-            heart_rate: fullPatient.heartRate ? Number(fullPatient.heartRate) : null,
-            systolic_bp: sbp,
-            diastolic_bp: dbp,
-            spo2: fullPatient.spo2 ? Number(fullPatient.spo2) : null,
-            blood_sugar: fullPatient.sugarLevel ? Number(fullPatient.sugarLevel) : null,
-          },
-        }).then((encResp) => {
-          const encounterId = encResp?.encounter_id;
-          if (!encounterId) return;
-
-          // Priority tier: 1 for emergency / critical, 2 for high, 3 for standard outpatient
-          const initialPriority = isEmergency || effectiveSeverity === 'CRITICAL' ? 1 : (effectiveSeverity === 'HIGH' ? 2 : 3);
-          return api.enqueuePatient({
-            patient_code: patientCode,
-            encounter_id: encounterId,
-            department: 'General Medicine',
-            initial_priority: initialPriority,
-          }).then((qResp) => {
-            if (qResp && qResp.entry_id) {
-              const currentQ = getQueue();
-              const updatedQ = currentQ.map((item) => {
-                if (item.patientId === fullPatient.patientId) {
-                  return {
-                    ...item,
-                    backendEntryId: qResp.entry_id,
-                    tokenNumber: qResp.token_number,
-                  };
-                }
-                return item;
-              });
-              saveQueue(updatedQ);
-              refreshFromStorage();
-            }
-          });
-        });
-      })
-      .catch((err) => {
-        // Transparent offline resilience: local storage already preserved the record
-        console.info('Backend sync note (offline or local mode):', err.message);
-      });
-
-    return fullPatient;
+    return syncedPatient;
   }, [refreshFromStorage]);
 
   // Call Patient Flow - Trigger announcement broadcast & backend state update
@@ -465,6 +475,9 @@ export function AppProvider({ children }) {
   const confirmPatientPresent = useCallback((navigateFn) => {
     if (!patientInCall) return;
     const targetPatient = patientInCall;
+    if (targetPatient.backendEntryId) {
+      api.startConsultation(targetPatient.backendEntryId).catch(() => {});
+    }
     setAssignedDoctorPatient(targetPatient);
     setCallModalOpen(false);
     setPatientInCall(null);
@@ -522,14 +535,32 @@ export function AppProvider({ children }) {
       vitalsSummary: consultationData.vitalsSummary || {},
     };
 
-    // 1. Save consultation
+    // 1. Save consultation locally & permanently to MongoDB
     persistConsultation(record);
+    api.recordConsultation({
+      patient_id: consultationData.patientId,
+      encounter_id: consultationData.encounterId || null,
+      doctor_name: record.doctorName,
+      diagnosis: record.diagnosis,
+      symptoms: consultationData.symptoms || [],
+      prescription: record.prescription,
+      vital_signs: record.vitalsSummary,
+      notes: record.doctorNotes,
+      follow_up_date: record.followUpDate || null,
+    }).catch(() => {});
 
-    // 2. Remove patient from waiting queue & notify backend
+    // 2. Remove patient from waiting queue & reliably transition backend entry -> IN_CONSULTATION -> COMPLETED
     const currentQ = getQueue();
     const targetQItem = currentQ.find((q) => q.patientId === consultationData.patientId);
-    if (targetQItem?.backendEntryId) {
-      api.completeConsultation(targetQItem.backendEntryId).catch(() => {});
+    const entryId = targetQItem?.backendEntryId || consultationData.backendEntryId;
+    if (entryId) {
+      api.startConsultation(entryId)
+        .catch(() => {})
+        .finally(() => {
+          api.completeConsultation(entryId)
+            .then(() => syncBackendQueue())
+            .catch(() => {});
+        });
     }
     removeFromQueue(consultationData.patientId);
 

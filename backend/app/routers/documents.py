@@ -216,3 +216,29 @@ def download_document(document_id: str):
         raise HTTPException(status_code=404, detail="File content missing on storage volume.")
 
     return FileResponse(path=file_path, filename=doc.filename, media_type=doc.mime_type or "application/octet-stream")
+
+
+@router.get(
+    "/documents/{document_id}/file",
+    summary="Preview stored document inline (PDF/Image)",
+)
+def preview_document_file(document_id: str):
+    """Serve stored document inline for two-column OCR preview."""
+    doc = get_document_by_id(document_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found.")
+
+    from app.database.mongodb import get_medical_documents_col
+    record = get_medical_documents_col().find_one({"document_id": document_id})
+    if not record or not record.get("stored_file_path"):
+        raise HTTPException(status_code=404, detail="Document file path not found.")
+
+    file_path = record["stored_file_path"]
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="File content missing on storage volume.")
+
+    return FileResponse(
+        path=file_path,
+        media_type=doc.mime_type or "application/octet-stream",
+        headers={"Content-Disposition": f'inline; filename="{doc.filename}"'},
+    )
